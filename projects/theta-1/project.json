@@ -1,0 +1,11 @@
+{
+  "id": "theta-1",
+  "title": "Тета долгион",
+  "createdAt": "2026-12-13T22:40:29.474Z",
+  "updatedAt": "2026-12-13T22:42:09.790Z",
+  "audio": {
+    "path": "projects/theta-1/voiceover.mp3",
+    "durationMs": 24999
+  },
+  "renders": []
+}

@@ -1,0 +1,345 @@
+{
+  "language": "mn",
+  "source": "script+silence",
+  "timing": "anchored",
+  "text": "Таны тархи өдөржин 5 өөр долгионоор ажилладаг гэдгийг та мэдэх үү? Тэдний нэг нь Тета долгион юм. Энэ нь хамгийн гүн амралтын долгионуудын нэг юм. Бидний тархи унтахын өмнө яг энэ Тета долгионд өөрийн мэдэлгүй орсон байдаг. Харин бид энэ төлвийг ашиглан өөрийн дотоод итгэл үнэмшил, бодлоо ойлгож, сэтгэл санаагаа тайвшруулж, амьдралдаа хэрэгтэй өөрчлөлтөө хийх боломжтой.",
+  "words": [
+    {
+      "text": "Таны",
+      "startMs": 0,
+      "endMs": 332,
+      "confidence": null
+    },
+    {
+      "text": "тархи",
+      "startMs": 332,
+      "endMs": 663,
+      "confidence": null
+    },
+    {
+      "text": "өдөржин",
+      "startMs": 663,
+      "endMs": 1161,
+      "confidence": null
+    },
+    {
+      "text": "5",
+      "startMs": 1161,
+      "endMs": 1393,
+      "confidence": null
+    },
+    {
+      "text": "өөр",
+      "startMs": 1393,
+      "endMs": 1642,
+      "confidence": null
+    },
+    {
+      "text": "долгионоор",
+      "startMs": 1642,
+      "endMs": 2305,
+      "confidence": null
+    },
+    {
+      "text": "ажилладаг",
+      "startMs": 2305,
+      "endMs": 2968,
+      "confidence": null
+    },
+    {
+      "text": "гэдгийг",
+      "startMs": 2968,
+      "endMs": 3300,
+      "confidence": null
+    },
+    {
+      "text": "та",
+      "startMs": 3300,
+      "endMs": 3466,
+      "confidence": null
+    },
+    {
+      "text": "мэдэх",
+      "startMs": 3466,
+      "endMs": 3797,
+      "confidence": null
+    },
+    {
+      "text": "үү?",
+      "startMs": 3797,
+      "endMs": 4046,
+      "confidence": null
+    },
+    {
+      "text": "Тэдний",
+      "startMs": 4341,
+      "endMs": 4674,
+      "confidence": null
+    },
+    {
+      "text": "нэг",
+      "startMs": 4674,
+      "endMs": 4841,
+      "confidence": null
+    },
+    {
+      "text": "нь",
+      "startMs": 4841,
+      "endMs": 5008,
+      "confidence": null
+    },
+    {
+      "text": "Тета",
+      "startMs": 5008,
+      "endMs": 5341,
+      "confidence": null
+    },
+    {
+      "text": "долгион",
+      "startMs": 5341,
+      "endMs": 5758,
+      "confidence": null
+    },
+    {
+      "text": "юм.",
+      "startMs": 5758,
+      "endMs": 5925,
+      "confidence": null
+    },
+    {
+      "text": "Энэ",
+      "startMs": 6226,
+      "endMs": 6537,
+      "confidence": null
+    },
+    {
+      "text": "нь",
+      "startMs": 6537,
+      "endMs": 6692,
+      "confidence": null
+    },
+    {
+      "text": "хамгийн",
+      "startMs": 6692,
+      "endMs": 7003,
+      "confidence": null
+    },
+    {
+      "text": "гүн",
+      "startMs": 7003,
+      "endMs": 7159,
+      "confidence": null
+    },
+    {
+      "text": "амралтын",
+      "startMs": 7159,
+      "endMs": 7625,
+      "confidence": null
+    },
+    {
+      "text": "долгионуудын",
+      "startMs": 7625,
+      "endMs": 8402,
+      "confidence": null
+    },
+    {
+      "text": "нэг",
+      "startMs": 8402,
+      "endMs": 8558,
+      "confidence": null
+    },
+    {
+      "text": "юм.",
+      "startMs": 8558,
+      "endMs": 8713,
+      "confidence": null
+    },
+    {
+      "text": "Бидний",
+      "startMs": 8979,
+      "endMs": 9300,
+      "confidence": null
+    },
+    {
+      "text": "тархи",
+      "startMs": 9300,
+      "endMs": 9620,
+      "confidence": null
+    },
+    {
+      "text": "унтахын",
+      "startMs": 9620,
+      "endMs": 10101,
+      "confidence": null
+    },
+    {
+      "text": "өмнө",
+      "startMs": 10101,
+      "endMs": 10422,
+      "confidence": null
+    },
+    {
+      "text": "яг",
+      "startMs": 10659,
+      "endMs": 10831,
+      "confidence": null
+    },
+    {
+      "text": "энэ",
+      "startMs": 10831,
+      "endMs": 11174,
+      "confidence": null
+    },
+    {
+      "text": "Тета",
+      "startMs": 11174,
+      "endMs": 11517,
+      "confidence": null
+    },
+    {
+      "text": "долгионд",
+      "startMs": 11517,
+      "endMs": 11946,
+      "confidence": null
+    },
+    {
+      "text": "өөрийн",
+      "startMs": 11946,
+      "endMs": 12375,
+      "confidence": null
+    },
+    {
+      "text": "мэдэлгүй",
+      "startMs": 12375,
+      "endMs": 12804,
+      "confidence": null
+    },
+    {
+      "text": "орсон",
+      "startMs": 12804,
+      "endMs": 13148,
+      "confidence": null
+    },
+    {
+      "text": "байдаг.",
+      "startMs": 13148,
+      "endMs": 13405,
+      "confidence": null
+    },
+    {
+      "text": "Харин",
+      "startMs": 13867,
+      "endMs": 14226,
+      "confidence": null
+    },
+    {
+      "text": "бид",
+      "startMs": 14226,
+      "endMs": 14405,
+      "confidence": null
+    },
+    {
+      "text": "энэ",
+      "startMs": 14405,
+      "endMs": 14764,
+      "confidence": null
+    },
+    {
+      "text": "төлвийг",
+      "startMs": 14764,
+      "endMs": 15123,
+      "confidence": null
+    },
+    {
+      "text": "ашиглан",
+      "startMs": 15123,
+      "endMs": 15661,
+      "confidence": null
+    },
+    {
+      "text": "өөрийн",
+      "startMs": 16171,
+      "endMs": 16755,
+      "confidence": null
+    },
+    {
+      "text": "дотоод",
+      "startMs": 16755,
+      "endMs": 17338,
+      "confidence": null
+    },
+    {
+      "text": "итгэл",
+      "startMs": 17338,
+      "endMs": 17805,
+      "confidence": null
+    },
+    {
+      "text": "үнэмшил,",
+      "startMs": 18102,
+      "endMs": 18751,
+      "confidence": null
+    },
+    {
+      "text": "бодлоо",
+      "startMs": 19099,
+      "endMs": 19478,
+      "confidence": null
+    },
+    {
+      "text": "ойлгож,",
+      "startMs": 19478,
+      "endMs": 19706,
+      "confidence": null
+    },
+    {
+      "text": "сэтгэл",
+      "startMs": 20285,
+      "endMs": 20639,
+      "confidence": null
+    },
+    {
+      "text": "санаагаа",
+      "startMs": 20640,
+      "endMs": 21348,
+      "confidence": null
+    },
+    {
+      "text": "тайвшруулж,",
+      "startMs": 21349,
+      "endMs": 21703,
+      "confidence": null
+    },
+    {
+      "text": "амьдралдаа",
+      "startMs": 21925,
+      "endMs": 22599,
+      "confidence": null
+    },
+    {
+      "text": "хэрэгтэй",
+      "startMs": 22599,
+      "endMs": 23081,
+      "confidence": null
+    },
+    {
+      "text": "өөрчлөлтөө",
+      "startMs": 23081,
+      "endMs": 23851,
+      "confidence": null
+    },
+    {
+      "text": "хийх",
+      "startMs": 23851,
+      "endMs": 24044,
+      "confidence": null
+    },
+    {
+      "text": "боломжтой.",
+      "startMs": 24044,
+      "endMs": 24525,
+      "confidence": null
+    }
+  ],
+  "durationMs": 24999
+}
