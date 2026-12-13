@@ -1,0 +1,315 @@
+{
+  "language": "mn",
+  "source": "manual-script",
+  "timing": "estimated",
+  "text": "Эрт урьдын цагт, их талын дээгүүр алтан од гэрэлтэж байжээ. Нүүдэлчид түүнийг замын хөтөч гэж нэрлэдэг байв. Шөнө бүр тэд гэрийнхээ хаалгыг нээж, тэнгэр өөд харна. Од тэдэнд гурван зүйлийг заажээ: тэвчээр, итгэл, эр зориг. 1000 жил өнгөрсөн ч тэр гэрэл унтарсангүй. Өнөөдөр ч гэсэн тэр од чиний зүрхэнд гэрэлтсээр байна.",
+  "words": [
+    {
+      "text": "Эрт",
+      "startMs": 250,
+      "endMs": 504.4,
+      "confidence": null
+    },
+    {
+      "text": "урьдын",
+      "startMs": 504.4,
+      "endMs": 1013.3,
+      "confidence": null
+    },
+    {
+      "text": "цагт,",
+      "startMs": 1013.3,
+      "endMs": 1267.7,
+      "confidence": null
+    },
+    {
+      "text": "их",
+      "startMs": 1487.7,
+      "endMs": 1742.1,
+      "confidence": null
+    },
+    {
+      "text": "талын",
+      "startMs": 1742.1,
+      "endMs": 2251,
+      "confidence": null
+    },
+    {
+      "text": "дээгүүр",
+      "startMs": 2251,
+      "endMs": 3014.3,
+      "confidence": null
+    },
+    {
+      "text": "алтан",
+      "startMs": 3014.3,
+      "endMs": 3523.1,
+      "confidence": null
+    },
+    {
+      "text": "од",
+      "startMs": 3523.1,
+      "endMs": 3777.6,
+      "confidence": null
+    },
+    {
+      "text": "гэрэлтэж",
+      "startMs": 3777.6,
+      "endMs": 4540.9,
+      "confidence": null
+    },
+    {
+      "text": "байжээ.",
+      "startMs": 4540.9,
+      "endMs": 5049.7,
+      "confidence": null
+    },
+    {
+      "text": "Нүүдэлчид",
+      "startMs": 5529.7,
+      "endMs": 6420.2,
+      "confidence": null
+    },
+    {
+      "text": "түүнийг",
+      "startMs": 6420.2,
+      "endMs": 7056.3,
+      "confidence": null
+    },
+    {
+      "text": "замын",
+      "startMs": 7056.3,
+      "endMs": 7565.2,
+      "confidence": null
+    },
+    {
+      "text": "хөтөч",
+      "startMs": 7565.2,
+      "endMs": 8074,
+      "confidence": null
+    },
+    {
+      "text": "гэж",
+      "startMs": 8074,
+      "endMs": 8328.4,
+      "confidence": null
+    },
+    {
+      "text": "нэрлэдэг",
+      "startMs": 8328.4,
+      "endMs": 9091.7,
+      "confidence": null
+    },
+    {
+      "text": "байв.",
+      "startMs": 9091.7,
+      "endMs": 9346.2,
+      "confidence": null
+    },
+    {
+      "text": "Шөнө",
+      "startMs": 9826.2,
+      "endMs": 10335,
+      "confidence": null
+    },
+    {
+      "text": "бүр",
+      "startMs": 10335,
+      "endMs": 10589.4,
+      "confidence": null
+    },
+    {
+      "text": "тэд",
+      "startMs": 10589.4,
+      "endMs": 10843.9,
+      "confidence": null
+    },
+    {
+      "text": "гэрийнхээ",
+      "startMs": 10843.9,
+      "endMs": 11734.4,
+      "confidence": null
+    },
+    {
+      "text": "хаалгыг",
+      "startMs": 11734.4,
+      "endMs": 12370.5,
+      "confidence": null
+    },
+    {
+      "text": "нээж,",
+      "startMs": 12370.5,
+      "endMs": 12752.1,
+      "confidence": null
+    },
+    {
+      "text": "тэнгэр",
+      "startMs": 12972.1,
+      "endMs": 13481,
+      "confidence": null
+    },
+    {
+      "text": "өөд",
+      "startMs": 13481,
+      "endMs": 13862.6,
+      "confidence": null
+    },
+    {
+      "text": "харна.",
+      "startMs": 13862.6,
+      "endMs": 14371.5,
+      "confidence": null
+    },
+    {
+      "text": "Од",
+      "startMs": 14851.5,
+      "endMs": 15105.9,
+      "confidence": null
+    },
+    {
+      "text": "тэдэнд",
+      "startMs": 15105.9,
+      "endMs": 15614.7,
+      "confidence": null
+    },
+    {
+      "text": "гурван",
+      "startMs": 15614.7,
+      "endMs": 16123.6,
+      "confidence": null
+    },
+    {
+      "text": "зүйлийг",
+      "startMs": 16123.6,
+      "endMs": 16505.2,
+      "confidence": null
+    },
+    {
+      "text": "заажээ:",
+      "startMs": 16505.2,
+      "endMs": 17268.5,
+      "confidence": null
+    },
+    {
+      "text": "тэвчээр,",
+      "startMs": 17488.5,
+      "endMs": 18124.6,
+      "confidence": null
+    },
+    {
+      "text": "итгэл,",
+      "startMs": 18344.6,
+      "endMs": 18853.5,
+      "confidence": null
+    },
+    {
+      "text": "эр",
+      "startMs": 19073.5,
+      "endMs": 19327.9,
+      "confidence": null
+    },
+    {
+      "text": "зориг.",
+      "startMs": 19327.9,
+      "endMs": 19836.8,
+      "confidence": null
+    },
+    {
+      "text": "1000",
+      "startMs": 20316.8,
+      "endMs": 21741.6,
+      "confidence": null
+    },
+    {
+      "text": "жил",
+      "startMs": 21741.6,
+      "endMs": 21996,
+      "confidence": null
+    },
+    {
+      "text": "өнгөрсөн",
+      "startMs": 21996,
+      "endMs": 22759.3,
+      "confidence": null
+    },
+    {
+      "text": "ч",
+      "startMs": 22759.3,
+      "endMs": 23013.7,
+      "confidence": null
+    },
+    {
+      "text": "тэр",
+      "startMs": 23013.7,
+      "endMs": 23268.1,
+      "confidence": null
+    },
+    {
+      "text": "гэрэл",
+      "startMs": 23268.1,
+      "endMs": 23777,
+      "confidence": null
+    },
+    {
+      "text": "унтарсангүй.",
+      "startMs": 23777,
+      "endMs": 24667.5,
+      "confidence": null
+    },
+    {
+      "text": "Өнөөдөр",
+      "startMs": 25147.5,
+      "endMs": 26038,
+      "confidence": null
+    },
+    {
+      "text": "ч",
+      "startMs": 26038,
+      "endMs": 26292.4,
+      "confidence": null
+    },
+    {
+      "text": "гэсэн",
+      "startMs": 26292.4,
+      "endMs": 26801.3,
+      "confidence": null
+    },
+    {
+      "text": "тэр",
+      "startMs": 26801.3,
+      "endMs": 27055.7,
+      "confidence": null
+    },
+    {
+      "text": "од",
+      "startMs": 27055.7,
+      "endMs": 27310.1,
+      "confidence": null
+    },
+    {
+      "text": "чиний",
+      "startMs": 27310.1,
+      "endMs": 27819,
+      "confidence": null
+    },
+    {
+      "text": "зүрхэнд",
+      "startMs": 27819,
+      "endMs": 28327.9,
+      "confidence": null
+    },
+    {
+      "text": "гэрэлтсээр",
+      "startMs": 28327.9,
+      "endMs": 29218.4,
+      "confidence": null
+    },
+    {
+      "text": "байна.",
+      "startMs": 29218.4,
+      "endMs": 29600,
+      "confidence": null
+    }
+  ],
+  "durationMs": 30000
+}

@@ -1,0 +1,133 @@
+# Free cloud production pipeline: Whisper transcription + Remotion/FFmpeg
+# rendering on GitHub-hosted runners. No paid services, no secrets needed.
+name: Reel pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Project id (folder name under projects/)"
+        required: true
+        default: demo
+      steps:
+        description: "Steps to run"
+        type: choice
+        default: preview
+        options:
+          - preview
+          - stills
+          - final
+          - transcribe storyboard stills preview
+          - transcribe
+          - storyboard stills preview
+      whisper_model:
+        description: "Whisper model (large-v3 = most accurate, medium/small = faster)"
+        type: choice
+        default: large-v3
+        options: [large-v3, medium, small]
+  push:
+    paths:
+      - "projects/*/voiceover.*"
+      - "projects/*/script.txt"
+      - "projects/*/storyboard.json"
+
+permissions:
+  contents: write # commit transcript/storyboard back to the branch
+
+concurrency:
+  group: reel-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      WHISPER_MODEL: ${{ inputs.whisper_model || 'large-v3' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Decide what to run
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_PROJECT: ${{ inputs.project }}
+          INPUT_STEPS: ${{ inputs.steps }}
+        run: |
+          set -euo pipefail
+          : > plan.txt
+          if [[ "$EVENT" == "workflow_dispatch" ]]; then
+            echo "$INPUT_PROJECT|$INPUT_STEPS" >> plan.txt
+          else
+            changed=$(git diff --name-only HEAD^ HEAD -- projects/ 2>/dev/null || git ls-files projects/)
+            for p in $(echo "$changed" | awk -F/ 'NF>=3 {print $2}' | sort -u); do
+              files=$(echo "$changed" | grep "^projects/$p/" || true)
+              if echo "$files" | grep -qE "/(voiceover\.[a-z0-9]+|script\.txt)$"; then
+                echo "$p|transcribe storyboard stills preview" >> plan.txt
+              else
+                echo "$p|stills preview" >> plan.txt
+              fi
+            done
+          fi
+          cat plan.txt
+          echo "needs_whisper=$(grep -q transcribe plan.txt && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Install FFmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+
+      - uses: actions/setup-python@v5
+        if: steps.plan.outputs.needs_whisper == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/whisper/requirements.txt
+      - name: Install Whisper (faster-whisper)
+        if: steps.plan.outputs.needs_whisper == 'true'
+        run: pip install -r tools/whisper/requirements.txt
+      - name: Cache Whisper model
+        if: steps.plan.outputs.needs_whisper == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-${{ env.WHISPER_MODEL }}-v1
+
+      - name: Install headless Chrome for Remotion
+        run: npx remotion browser ensure
+        working-directory: packages/video
+
+      - name: Run pipeline
+        run: |
+          set -euo pipefail
+          while IFS='|' read -r project steps; do
+            [[ -z "$project" ]] && continue
+            echo "=== $project: $steps ==="
+            tools/ci/run-pipeline.sh "$project" "$steps"
+          done < plan.txt
+
+      - name: Commit transcript / storyboard
+        run: |
+          set -euo pipefail
+          git config user.name "reel-pipeline[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add projects/
+          if git diff --cached --quiet; then echo "Nothing to commit."; exit 0; fi
+          git commit -m "Pipeline: update transcripts/storyboards [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Upload renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: reel-renders-${{ github.run_number }}
+          path: |
+            out/**/*.mp4
+            out/**/*.jpg
+          if-no-files-found: ignore
+          retention-days: 14

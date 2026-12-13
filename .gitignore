@@ -1,0 +1,12 @@
+node_modules/
+out/
+dist/
+build/
+.remotion/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+.vercel/
+coverage/

@@ -1,0 +1,118 @@
+# Workflow — from voiceover to finished Reel
+
+Everything below runs in the cloud. Your computer or phone is used only to
+upload, review and download.
+
+## 1. Create a project
+
+Either ask Claude Code ("create a new reel project called `altan-od-2`"), or in a
+Claude Code cloud session run:
+
+```bash
+npm run reel -- new altan-od-2 "Алтан Од 2"
+```
+
+Project ids use lowercase letters, digits and dashes.
+
+## 2. Upload the voiceover (and script)
+
+In the GitHub web UI open `projects/<id>/` → **Add file → Upload files**:
+
+- `voiceover.mp3` (or `.wav`, `.m4a`, `.flac`, `.ogg`). Keep it under 25 MB; MP3 at
+  192 kbps is plenty.
+- `script.txt`: the exact text you read, one sentence per line, blank line between
+  paragraphs. **Strongly recommended.** It makes the subtitles correct even when
+  Whisper mishears Mongolian.
+
+Committing these files triggers the **Reel pipeline** workflow automatically.
+
+## 3. Transcription and first storyboard (automatic)
+
+The workflow (Actions tab → *Reel pipeline*):
+
+1. transcribes with Whisper large-v3 and aligns to your script;
+2. writes `transcript.json` and `subtitles.srt`;
+3. writes a first-draft `storyboard.json` (it never overwrites one you edited);
+4. commits these back to the branch;
+5. renders a **contact sheet** (one frame per scene) and a **preview MP4** (540×960,
+   with scene ids, timecode and platform safe-zones burned in).
+
+Download them from the run page → **Artifacts**.
+
+The run log prints Whisper's word error rate against your script. Use it to
+judge how much to trust the timing.
+
+## 4. Review and edit scenes
+
+Open `projects/<id>/storyboard.json`. Each scene has:
+
+```jsonc
+{
+  "id": "s03",
+  "startMs": 9586, "endMs": 14612,          // from the voiceover; keep scenes contiguous
+  "narration": "…",                          // what is said during the scene
+  "layout": "character",                     // title | character | motion-graphic | environment
+  "background": { "kind": "procedural", "preset": "steppe-night" }, // nebula | steppe-night | sanctum | void | dawn
+  "camera": { "move": "push-in", "intensity": 0.5 },  // static | push-in | pull-out | pan-left | pan-right | rise | drift
+  "characters": [{ "characterId": "naraa", "pose": "gesture", "expression": "wonder",
+                   "position": "center", "facing": "right", "speaking": true, "enter": "rise" }],
+  "graphic": { "kind": "quote", "text": "…" },        // stat | quote | list | emblem (motion-graphic layout)
+  "title": "…", "subtitle": "…",
+  "transitionIn": { "type": "light-leak", "durationMs": 800 }, // cut | fade | dip-to-black | slide-up | wipe | zoom-through | light-leak | gold-flash
+  "status": "draft"                          // set to "approved" when happy
+}
+```
+
+Easiest option: ask Claude Code, e.g. *"In projects/altan-od-2, make scene s04 a
+close-up of Bat looking up in wonder with a gold-flash transition, and approve
+s01–s03."* Committing `storyboard.json` triggers a new preview automatically.
+
+To fix subtitle text, edit `script.txt` (re-transcribes) or the words in
+`transcript.json`.
+
+## 5. Render the final Reel
+
+Actions → **Reel pipeline** → **Run workflow** → project `<id>`, steps `final`.
+Download `reel-renders-<n>` → `<id>-final.mp4`: 1080×1920, 30 fps, H.264 High,
+yuv420p, AAC 320 kbps, ready for Instagram Reels, TikTok and YouTube Shorts.
+
+Artifacts expire after 14 days, so download your finals promptly.
+
+## Rendering inside a Claude Code cloud session
+
+The same commands work in a cloud session (no GitHub Actions minutes needed):
+
+```bash
+npm ci
+npm run render:stills  -- --project projects/demo
+npm run render:preview -- --project projects/demo
+npm run render:final   -- --project projects/demo
+```
+
+Options: `--scene s03` (render one scene), `--concurrency 4`,
+`--browser <path>`. If Remotion cannot download its headless Chrome, point
+`REMOTION_BROWSER_EXECUTABLE` at an installed Chromium headless shell. Claude
+Code cloud containers ship one under `/opt/pw-browsers/`.
+
+Whisper needs to download its model from Hugging Face. If the session's network
+blocks it, run transcription in GitHub Actions instead.
+
+## Privacy
+
+This repository is **public**. Anything committed under `projects/`, and every
+workflow artifact, can be seen by anyone. Choose one of:
+
+- **Make the repo private** (Settings → General → Danger Zone → Change
+  visibility). Free accounts get 2,000 Actions minutes/month for private repos.
+  That is roughly 20–40 Reels/month depending on length. Without a payment method,
+  GitHub stops jobs at the limit and never charges.
+- **Keep it public** for unlimited free minutes, and only commit content you are
+  happy to publish.
+
+## Free-tier checklist
+
+- GitHub account with **no payment method** (or a $0 Actions spending limit).
+- Settings → Actions → General: Actions enabled (the default). The workflows use only
+  official `actions/*` steps and request their own `contents: write` permission
+  to commit transcripts back.
+- Nothing else. No API keys, no cloud accounts.

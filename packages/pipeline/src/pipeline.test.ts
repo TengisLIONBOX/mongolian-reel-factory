@@ -1,0 +1,97 @@
+import { describe, expect, it } from "vitest";
+import { validateStoryboard, type Transcript } from "@reel/shared";
+import {
+  alignScriptToTranscript,
+  compareToScript,
+  DEFAULT_CAST,
+  estimateTimingsFromScript,
+  formatSrtTime,
+  generateHeuristicStoryboard,
+  normalizeWord,
+  syllableWeight,
+  toSrt,
+} from "./index";
+
+const SCRIPT = "Эрт урьдын цагт, их талын дээгүүр алтан од гэрэлтэж байжээ. Нүүдэлчид түүнийг замын хөтөч гэж нэрлэдэг байв.";
+
+describe("Mongolian text", () => {
+  it("weights long words more than short ones", () => {
+    expect(syllableWeight("гэрэлтэж")).toBeGreaterThan(syllableWeight("од"));
+    expect(syllableWeight("Өнөөдөр")).toBeGreaterThan(1);
+  });
+  it("normalises Latin look-alikes and punctuation", () => {
+    expect(normalizeWord("Тэнгэр,")).toBe("тэнгэр");
+    expect(normalizeWord("oд")).toBe("од"); // Latin o
+  });
+});
+
+describe("estimateTimingsFromScript", () => {
+  const t = estimateTimingsFromScript(SCRIPT, 12_000);
+  it("keeps words ordered, non-overlapping and inside the voiceover", () => {
+    expect(t.words.length).toBe(17);
+    for (let i = 0; i < t.words.length; i++) {
+      const w = t.words[i]!;
+      expect(w.endMs).toBeGreaterThan(w.startMs);
+      if (i > 0) expect(w.startMs).toBeGreaterThanOrEqual(t.words[i - 1]!.endMs);
+    }
+    expect(t.words[t.words.length - 1]!.endMs).toBeLessThanOrEqual(12_000);
+    expect(t.timing).toBe("estimated");
+  });
+});
+
+describe("alignScriptToTranscript", () => {
+  it("keeps script spelling and takes timings from Whisper words", () => {
+    const asr: Transcript = {
+      language: "mn",
+      source: "whisper",
+      timing: "measured",
+      text: "",
+      durationMs: 4000,
+      words: [
+        { text: "сайн", startMs: 100, endMs: 500, confidence: 0.9 },
+        { text: "байна", startMs: 600, endMs: 1000, confidence: 0.8 },
+        // Whisper misspelled and missed a word:
+        { text: "монголчууд", startMs: 2000, endMs: 2600, confidence: 0.5 },
+      ],
+    };
+    const aligned = alignScriptToTranscript("Сайн байна уу, монголчууд!", asr);
+    expect(aligned.words.map((w) => w.text)).toEqual(["Сайн", "байна", "уу,", "монголчууд!"]);
+    expect(aligned.words[0]).toMatchObject({ startMs: 100, endMs: 500 });
+    expect(aligned.words[3]).toMatchObject({ startMs: 2000, endMs: 2600 });
+    // Missing word interpolated between neighbours.
+    expect(aligned.words[2]!.startMs).toBeGreaterThanOrEqual(1000);
+    expect(aligned.words[2]!.endMs).toBeLessThanOrEqual(2000);
+  });
+});
+
+describe("compareToScript", () => {
+  it("computes word error rate", () => {
+    const t = estimateTimingsFromScript("нэг хоёр гурав дөрөв", 4000);
+    t.words[1]!.text = "хоер"; // substitution
+    t.words.pop(); // deletion
+    const c = compareToScript(t, "нэг хоёр гурав дөрөв");
+    expect(c.substitutions).toBe(1);
+    expect(c.deletions).toBe(1);
+    expect(c.wer).toBeCloseTo(0.5);
+  });
+});
+
+describe("subtitles", () => {
+  it("formats SRT timestamps", () => {
+    expect(formatSrtTime(3_723_456)).toBe("01:02:03,456");
+  });
+  it("produces numbered cues", () => {
+    const srt = toSrt(estimateTimingsFromScript(SCRIPT, 12_000));
+    expect(srt.startsWith("1\n00:00:00,")).toBe(true);
+    expect(srt).toContain("-->");
+  });
+});
+
+describe("generateHeuristicStoryboard", () => {
+  it("produces a storyboard that passes validation against the voiceover", () => {
+    const transcript = estimateTimingsFromScript(SCRIPT.repeat(3), 40_000);
+    const sb = generateHeuristicStoryboard(transcript, { title: "Тест", characters: DEFAULT_CAST });
+    expect(validateStoryboard(sb, 40_000).filter((i) => i.severity === "error")).toEqual([]);
+    expect(sb.scenes[0]!.layout).toBe("title");
+  });
+});

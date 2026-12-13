@@ -1,0 +1,31 @@
+{
+  "name": "mongolian-reel-factory",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cloud-based 2D animation production system for vertical Mongolian social media Reels (Remotion + AWS Lambda).",
+  "workspaces": [
+    "packages/shared",
+    "packages/pipeline",
+    "packages/video"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo:build": "npm run demo:build -w @reel/pipeline",
+    "studio": "npm run studio -w @reel/video",
+    "render:stills": "npm run render -w @reel/video -- --mode stills",
+    "render:preview": "npm run render -w @reel/video -- --mode preview",
+    "render:final": "npm run render -w @reel/video -- --mode final",
+    "reel": "npm run cli -w @reel/pipeline --"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

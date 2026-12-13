@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "title": "Алтан Од",
+  "durationMs": 30000,
+  "style": "mystic-gold",
+  "characters": [
+    {
+      "id": "naraa",
+      "name": "Нараа",
+      "palette": {
+        "skin": "#e8b48f",
+        "hair": "#1c1020",
+        "outfit": "#5b2a9e",
+        "outfitTrim": "#d99a2b"
+      },
+      "hairStyle": "braid",
+      "outfit": "deel"
+    },
+    {
+      "id": "bat",
+      "name": "Бат",
+      "palette": {
+        "skin": "#d9a07a",
+        "hair": "#140b14",
+        "outfit": "#1f3f7a",
+        "outfitTrim": "#c8892a"
+      },
+      "hairStyle": "short",
+      "outfit": "deel"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "startMs": 0,
+      "endMs": 5290,
+      "narration": "Эрт урьдын цагт, их талын дээгүүр алтан од гэрэлтэж байжээ.",
+      "layout": "title",
+      "background": {
+        "kind": "procedural",
+        "preset": "nebula"
+      },
+      "camera": {
+        "move": "push-in",
+        "intensity": 0.6
+      },
+      "characters": [],
+      "title": "Алтан Од",
+      "subtitle": "Их талын домог",
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 700
+      },
+      "status": "draft"
+    },
+    {
+      "id": "s02",
+      "startMs": 5290,
+      "endMs": 9586,
+      "narration": "Нүүдэлчид түүнийг замын хөтөч гэж нэрлэдэг байв.",
+      "layout": "character",
+      "background": {
+        "kind": "procedural",
+        "preset": "steppe-night"
+      },
+      "camera": {
+        "move": "pan-right",
+        "intensity": 0.5
+      },
+      "characters": [
+        {
+          "characterId": "naraa",
+          "pose": "gesture",
+          "expression": "wonder",
+          "position": "center",
+          "facing": "right",
+          "speaking": true,
+          "enter": "rise"
+        }
+      ],
+      "transitionIn": {
+        "type": "light-leak",
+        "durationMs": 900
+      },
+      "status": "draft"
+    },
+    {
+      "id": "s03",
+      "startMs": 9586,
+      "endMs": 14612,
+      "narration": "Шөнө бүр тэд гэрийнхээ хаалгыг нээж, тэнгэр өөд харна.",
+      "layout": "environment",
+      "background": {
+        "kind": "procedural",
+        "preset": "steppe-night"
+      },
+      "camera": {
+        "move": "rise",
+        "intensity": 0.6
+      },
+      "characters": [],
+      "graphic": {
+        "kind": "quote",
+        "text": "Шөнө бүр тэд гэрийнхээ хаалгыг нээж, тэнгэр өөд харна."
+      },
+      "title": "Тэнгэр өөд",
+      "transitionIn": {
+        "type": "slide-up",
+        "durationMs": 700
+      },
+      "status": "draft"
+    },
+    {
+      "id": "s04",
+      "startMs": 14612,
+      "endMs": 20077,
+      "narration": "Од тэдэнд гурван зүйлийг заажээ: тэвчээр, итгэл, эр зориг.",
+      "layout": "motion-graphic",
+      "background": {
+        "kind": "procedural",
+        "preset": "sanctum"
+      },
+      "camera": {
+        "move": "drift",
+        "intensity": 0.5
+      },
+      "characters": [
+        {
+          "characterId": "naraa",
+          "pose": "hand-on-heart",
+          "expression": "neutral",
+          "position": "center",
+          "facing": "left",
+          "speaking": true,
+          "enter": "fade"
+        }
+      ],
+      "graphic": {
+        "kind": "list",
+        "title": "Гурван сургаал",
+        "items": [
+          "Тэвчээр",
+          "Итгэл",
+          "Эр зориг"
+        ]
+      },
+      "transitionIn": {
+        "type": "wipe",
+        "durationMs": 800
+      },
+      "status": "draft"
+    },
+    {
+      "id": "s05",
+      "startMs": 20077,
+      "endMs": 24908,
+      "narration": "1000 жил өнгөрсөн ч тэр гэрэл унтарсангүй.",
+      "layout": "motion-graphic",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "push-in",
+        "intensity": 0.4
+      },
+      "characters": [],
+      "graphic": {
+        "kind": "stat",
+        "value": 1000,
+        "prefix": "",
+        "suffix": "",
+        "label": "жилийн турш гэрэлтсэн"
+      },
+      "transitionIn": {
+        "type": "zoom-through",
+        "durationMs": 700
+      },
+      "status": "draft"
+    },
+    {
+      "id": "s06",
+      "startMs": 24908,
+      "endMs": 30000,
+      "narration": "Өнөөдөр ч гэсэн тэр од чиний зүрхэнд гэрэлтсээр байна.",
+      "layout": "character",
+      "background": {
+        "kind": "procedural",
+        "preset": "dawn"
+      },
+      "camera": {
+        "move": "pull-out",
+        "intensity": 0.5
+      },
+      "characters": [
+        {
+          "characterId": "bat",
+          "pose": "hand-on-heart",
+          "expression": "happy",
+          "position": "center",
+          "facing": "left",
+          "speaking": true,
+          "enter": "fade"
+        }
+      ],
+      "graphic": {
+        "kind": "emblem",
+        "symbol": "sun",
+        "label": "Өнөөдөр ч гэсэн тэр од чиний зүрхэнд…"
+      },
+      "transitionIn": {
+        "type": "gold-flash",
+        "durationMs": 600
+      },
+      "status": "draft"
+    }
+  ]
+}

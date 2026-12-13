@@ -1,0 +1,265 @@
+/**
+ * Core data model shared by the pipeline, the Remotion video package and
+ * the GitHub Actions workflows. Every artifact the system produces is a JSON
+ * document validated against one of these schemas and stored in the project
+ * folder (projects/{id}/...).
+ *
+ * Time is always expressed in milliseconds relative to the start of the
+ * master voiceover. Frames are derived from milliseconds only at render time
+ * (see timeline.ts), so changing fps never invalidates a storyboard.
+ */
+import { z } from "zod";
+
+// ---------------------------------------------------------------------------
+// Transcript
+// ---------------------------------------------------------------------------
+
+export const TranscriptSourceSchema = z.enum([
+  /** Free, open-source Whisper (faster-whisper) run on a GitHub Actions runner. */
+  "whisper",
+  /** Whisper word timings re-aligned onto the user's exact script. */
+  "whisper+script",
+  /** Optional future paid adapters (disabled; never required). */
+  "openai",
+  "elevenlabs",
+  "manual-script",
+  "mock",
+]);
+export type TranscriptSource = z.infer<typeof TranscriptSourceSchema>;
+
+export const WordTimingSchema = z.object({
+  /** The word as it should be displayed (Mongolian Cyrillic, punctuation attached). */
+  text: z.string().min(1),
+  startMs: z.number().nonnegative(),
+  endMs: z.number().nonnegative(),
+  /** 0..1 when the provider reports it; null for manual scripts. */
+  confidence: z.number().min(0).max(1).nullable().default(null),
+});
+export type WordTiming = z.infer<typeof WordTimingSchema>;
+
+export const TranscriptSchema = z.object({
+  language: z.literal("mn"),
+  source: TranscriptSourceSchema,
+  /** Whether the word timings are exact (ASR / forced alignment) or estimated. */
+  timing: z.enum(["measured", "estimated"]),
+  text: z.string(),
+  words: z.array(WordTimingSchema),
+  durationMs: z.number().positive(),
+});
+export type Transcript = z.infer<typeof TranscriptSchema>;
+
+// ---------------------------------------------------------------------------
+// Visual vocabulary (what the storyboard LLM is allowed to choose from)
+// ---------------------------------------------------------------------------
+
+export const BackgroundPresetSchema = z.enum([
+  /** Deep purple nebula with drifting golden dust. */
+  "nebula",
+  /** Night steppe horizon under a violet sky, distant mountains. */
+  "steppe-night",
+  /** Abstract sacred geometry / temple interior glow. */
+  "sanctum",
+  /** Dark void with a single golden light source. */
+  "void",
+  /** Rising sun glow on the horizon, warm gold over purple. */
+  "dawn",
+]);
+export type BackgroundPreset = z.infer<typeof BackgroundPresetSchema>;
+
+export const BackgroundSpecSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("procedural"),
+    preset: BackgroundPresetSchema,
+  }),
+  z.object({
+    kind: z.literal("image"),
+    /** Path under the Remotion public dir (or URL) of a free/open-licensed image plate. */
+    src: z.string().min(1),
+    /** Optional foreground cut-out layers for parallax, back to front. */
+    layers: z.array(z.object({ src: z.string().min(1), depth: z.number().min(0).max(1) })).default([]),
+    /** Procedural preset used behind/around the image and as fallback. */
+    fallback: BackgroundPresetSchema.default("nebula"),
+    /** Licence / source attribution for the image (required for third-party assets). */
+    credit: z.string().optional(),
+  }),
+]);
+export type BackgroundSpec = z.infer<typeof BackgroundSpecSchema>;
+
+export const CameraMoveSchema = z.enum([
+  "static",
+  "push-in",
+  "pull-out",
+  "pan-left",
+  "pan-right",
+  "rise",
+  "drift",
+]);
+export type CameraMove = z.infer<typeof CameraMoveSchema>;
+
+export const CameraSchema = z.object({
+  move: CameraMoveSchema.default("drift"),
+  /** 0 = barely perceptible, 1 = strong. */
+  intensity: z.number().min(0).max(1).default(0.5),
+});
+export type Camera = z.infer<typeof CameraSchema>;
+
+export const TransitionTypeSchema = z.enum([
+  "cut",
+  "fade",
+  "dip-to-black",
+  "slide-up",
+  "wipe",
+  "zoom-through",
+  "light-leak",
+  "gold-flash",
+]);
+export type TransitionType = z.infer<typeof TransitionTypeSchema>;
+
+export const TransitionSchema = z.object({
+  type: TransitionTypeSchema.default("fade"),
+  durationMs: z.number().min(0).max(2000).default(600),
+});
+export type Transition = z.infer<typeof TransitionSchema>;
+
+export const PoseSchema = z.enum(["idle", "gesture", "point", "thinking", "arms-open", "hand-on-heart"]);
+export type Pose = z.infer<typeof PoseSchema>;
+
+export const ExpressionSchema = z.enum(["neutral", "happy", "serious", "surprised", "sad", "wonder"]);
+export type Expression = z.infer<typeof ExpressionSchema>;
+
+export const CharacterDefinitionSchema = z.object({
+  id: z.string().min(1),
+  name: z.string(),
+  palette: z.object({
+    skin: z.string(),
+    hair: z.string(),
+    outfit: z.string(),
+    outfitTrim: z.string(),
+  }),
+  hairStyle: z.enum(["short", "long", "bun", "braid"]).default("short"),
+  /** Outfit silhouette. "deel" is a stylised traditional Mongolian robe. */
+  outfit: z.enum(["deel", "modern"]).default("deel"),
+});
+export type CharacterDefinition = z.infer<typeof CharacterDefinitionSchema>;
+
+export const CharacterPlacementSchema = z.object({
+  characterId: z.string(),
+  pose: PoseSchema.default("idle"),
+  expression: ExpressionSchema.default("neutral"),
+  position: z.enum(["left", "center", "right"]).default("center"),
+  facing: z.enum(["left", "right"]).default("right"),
+  /** Speaking characters lip-flap on the narration word timings. */
+  speaking: z.boolean().default(false),
+  enter: z.enum(["none", "fade", "rise", "slide"]).default("rise"),
+});
+export type CharacterPlacement = z.infer<typeof CharacterPlacementSchema>;
+
+export const MotionGraphicSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("stat"), value: z.number(), prefix: z.string().default(""), suffix: z.string().default(""), label: z.string() }),
+  z.object({ kind: z.literal("quote"), text: z.string(), attribution: z.string().optional() }),
+  z.object({ kind: z.literal("list"), title: z.string().optional(), items: z.array(z.string()).min(1).max(5) }),
+  z.object({ kind: z.literal("emblem"), symbol: z.enum(["sun", "star", "eye", "infinity", "mountain"]), label: z.string().optional() }),
+]);
+export type MotionGraphic = z.infer<typeof MotionGraphicSchema>;
+
+export const SceneLayoutSchema = z.enum([
+  /** Full-bleed environment, no characters: establishing shots, atmosphere. */
+  "environment",
+  /** One or two characters in an environment. */
+  "character",
+  /** Motion-graphic panel (stat, quote, list, emblem) over an environment. */
+  "motion-graphic",
+  /** Kinetic typography title card. */
+  "title",
+]);
+export type SceneLayout = z.infer<typeof SceneLayoutSchema>;
+
+export const SceneSchema = z.object({
+  id: z.string().min(1),
+  startMs: z.number().nonnegative(),
+  endMs: z.number().positive(),
+  /** The narration covered by this scene (copied from the transcript). */
+  narration: z.string(),
+  layout: SceneLayoutSchema,
+  background: BackgroundSpecSchema,
+  camera: CameraSchema.default({ move: "drift", intensity: 0.5 }),
+  characters: z.array(CharacterPlacementSchema).max(2).default([]),
+  graphic: MotionGraphicSchema.optional(),
+  /** Headline text for "title" scenes or an optional overlay on others. */
+  title: z.string().optional(),
+  subtitle: z.string().optional(),
+  /** Transition INTO this scene from the previous one (ignored on scene 0). */
+  transitionIn: TransitionSchema.default({ type: "fade", durationMs: 600 }),
+  /** Free-text art direction (notes for the reviewer / for Claude when editing). */
+  artDirection: z.string().optional(),
+  status: z.enum(["draft", "approved"]).default("draft"),
+});
+export type Scene = z.infer<typeof SceneSchema>;
+
+export const StoryboardSchema = z.object({
+  version: z.literal(1),
+  title: z.string(),
+  /** Length of the master voiceover; the video is exactly this long. */
+  durationMs: z.number().positive(),
+  style: z.literal("mystic-gold").default("mystic-gold"),
+  characters: z.array(CharacterDefinitionSchema).default([]),
+  scenes: z.array(SceneSchema).min(1),
+});
+export type Storyboard = z.infer<typeof StoryboardSchema>;
+
+// ---------------------------------------------------------------------------
+// Composition input props
+// ---------------------------------------------------------------------------
+
+export const CaptionStyleSchema = z.object({
+  enabled: z.boolean().default(true),
+  /** Character budget per caption page. */
+  maxChars: z.number().min(8).max(60).default(26),
+  maxWords: z.number().min(1).max(10).default(4),
+  /** Vertical anchor as a fraction of frame height (keeps clear of Reels UI). */
+  anchorY: z.number().min(0.4).max(0.85).default(0.71),
+});
+export type CaptionStyle = z.infer<typeof CaptionStyleSchema>;
+
+export const ReelPropsSchema = z.object({
+  storyboard: StoryboardSchema,
+  transcript: TranscriptSchema,
+  /** Master voiceover, relative to the Remotion public dir (staticFile) or a URL. Null = silent. */
+  audioSrc: z.string().nullable().default(null),
+  captions: CaptionStyleSchema.default({ enabled: true, maxChars: 26, maxWords: 4, anchorY: 0.71 }),
+  /** Draws scene ids, timecodes and safe-area guides. For preview renders only. */
+  debugOverlay: z.boolean().default(false),
+});
+export type ReelProps = z.infer<typeof ReelPropsSchema>;
+export type ReelPropsInput = z.input<typeof ReelPropsSchema>;
+
+// ---------------------------------------------------------------------------
+// Project & render jobs (persisted as projects/{id}/project.json)
+// ---------------------------------------------------------------------------
+
+export const RenderJobSchema = z.object({
+  id: z.string(),
+  kind: z.enum(["preview", "final"]),
+  status: z.enum(["queued", "rendering", "done", "failed"]),
+  createdAt: z.string(),
+  /** GitHub Actions run that produced it. */
+  runUrl: z.string().optional(),
+  /** Where the MP4 was delivered (workflow artifact or release asset URL). */
+  outputUrl: z.string().optional(),
+  error: z.string().optional(),
+});
+export type RenderJob = z.infer<typeof RenderJobSchema>;
+
+export const ProjectSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  audio: z
+    .object({ path: z.string(), durationMs: z.number().positive() })
+    .optional(),
+  /** Optional script supplied by the user (exact text of the voiceover). */
+  script: z.string().optional(),
+  renders: z.array(RenderJobSchema).default([]),
+});
+export type Project = z.infer<typeof ProjectSchema>;
