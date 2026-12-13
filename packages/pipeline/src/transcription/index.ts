@@ -7,6 +7,7 @@ export * from "./manual-script";
 export * from "./compare";
 export * from "./align-script";
 export * from "./whisper";
+export * from "./silence-align";
 export { openAiTranscription, elevenLabsScribe };
 
 /**

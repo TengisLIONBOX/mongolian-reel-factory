@@ -146,8 +146,8 @@ const PresetLayers: React.FC<{ preset: BackgroundPreset }> = ({ preset }) => {
             <Nebula />
           </ParallaxLayer>
           <ParallaxLayer depth={0.35}>
-            <GlowOrb x={560} y={330} size={300} pulse={0.07} opacity={0.85} />
-            <LightRays x={52} y={17} opacity={0.35} />
+            <GlowOrb x={820} y={250} size={260} pulse={0.07} opacity={0.8} />
+            <LightRays x={76} y={13} opacity={0.3} />
           </ParallaxLayer>
           <ParallaxLayer depth={0.6}>
             <Particles count={70} seed="nebula-dust" />

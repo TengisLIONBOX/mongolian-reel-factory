@@ -54,6 +54,7 @@ const FACES: Record<Expression, Face> = {
   surprised: { browY: -12, browInner: 3, eyeScale: 1.2, smile: 0, mouthW: 0.75 },
   sad: { browY: 0, browInner: 9, eyeScale: 0.9, smile: -0.6, mouthW: 0.9 },
   wonder: { browY: -9, browInner: 5, eyeScale: 1.1, smile: 0.4, mouthW: 0.85 },
+  calm: { browY: 2, browInner: 2, eyeScale: 1, smile: 0.45, mouthW: 0.9 },
 };
 
 const UPPER = 215;
@@ -192,8 +193,15 @@ export const CharacterRig: React.FC<{ def: CharacterDefinition; state: RigState;
           <path d={`M ${232 + fx} ${236 + face.browY} Q ${252 + fx} ${226 + face.browY} ${276 + fx} ${234 + face.browY - face.browInner}`} />
           <path d={`M ${324 + fx} ${234 + face.browY - face.browInner} Q ${348 + fx} ${226 + face.browY} ${368 + fx} ${236 + face.browY}`} />
         </g>
-        {/* eyes */}
-        {[254, 346].map((ex, i) => (
+        {/* eyes (calm = peacefully closed) */}
+        {state.expression === "calm" ? (
+          [254, 346].map((ex, i) => (
+            <g key={i} stroke="#140818" strokeWidth={4.5} fill="none" strokeLinecap="round">
+              <path d={`M ${ex + fx - 18} ${eyeY - 2} Q ${ex + fx} ${eyeY + 10} ${ex + fx + 18} ${eyeY - 2}`} />
+              <path d={`M ${ex + fx + 14} ${eyeY + 3} l 6 5 M ${ex + fx - 14} ${eyeY + 3} l -6 5`} strokeWidth={2.5} />
+            </g>
+          ))
+        ) : [254, 346].map((ex, i) => (
           <g key={i}>
             <ellipse cx={ex + fx} cy={eyeY} rx={17} ry={eyeH} fill="#1a0c22" />
             {state.eyeOpen > 0.35 && (

@@ -17,7 +17,17 @@ DIR="projects/$PROJECT"
 has_voiceover() { compgen -G "$DIR/voiceover.*" > /dev/null; }
 has() { [[ " $STEPS " == *" $1 "* ]]; }
 
-if has transcribe; then
+if has whisper-compare; then
+  echo "::group::Whisper compare ($MODEL)"
+  npm run -s reel -- transcribe "$PROJECT" --model "$MODEL" --compare-only
+  echo "::endgroup::"
+fi
+
+# On push, an existing transcript.json is kept (it may be hand-checked);
+# run the workflow manually with "transcribe" to replace it.
+if has transcribe && [[ -f "$DIR/transcript.json" && "${FORCE_TRANSCRIBE:-false}" != "true" ]]; then
+  echo "::notice::$PROJECT already has transcript.json; keeping it. Run the workflow manually with 'transcribe' to redo it."
+elif has transcribe; then
   if has_voiceover; then
     echo "::group::Transcribe ($MODEL)"
     npm run -s reel -- transcribe "$PROJECT" --model "$MODEL"

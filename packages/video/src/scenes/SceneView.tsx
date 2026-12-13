@@ -37,7 +37,7 @@ export const SceneView: React.FC<{ scene: Scene; characters: CharacterDefinition
               return <Character key={i} def={def} placement={p} heightPx={1320 * scale} feetY={1.06} />;
             })}
             {scene.title && (
-              <AbsoluteFill style={{ top: 260, alignItems: "center" }}>
+              <AbsoluteFill style={{ top: 400, alignItems: "center" }}>
                 <RevealText text={scene.title} frame={frame - 6} size={84} gold />
               </AbsoluteFill>
             )}

@@ -42,6 +42,12 @@ Download them from the run page → **Artifacts**.
 The run log prints Whisper's word error rate against your script. Use it to
 judge how much to trust the timing.
 
+If you commit `transcript.json` together with the voiceover (for example one
+made with `npm run reel -- transcribe <id> --engine silence`, which anchors your
+script to the pauses in the audio), it is kept. Run the workflow manually with
+`transcribe` to replace it, or with `whisper-compare` to measure Whisper on your
+voice without changing anything.
+
 ## 4. Review and edit scenes
 
 Open `projects/<id>/storyboard.json`. Each scene has:

@@ -95,3 +95,21 @@ describe("generateHeuristicStoryboard", () => {
     expect(sb.scenes[0]!.layout).toBe("title");
   });
 });
+
+describe("alignScriptToSilences", () => {
+  it("anchors sentence ends to measured pauses and keeps words out of pauses", async () => {
+    const { alignScriptToSilences, speechFromSilencedetect } = await import("./index");
+    const stderr = "silence_start: 2.0\nsilence_end: 2.6\nsilence_start: 3.1\nsilence_end: 3.3\n";
+    const speech = speechFromSilencedetect(stderr, 6000);
+    expect(speech).toEqual([
+      { startMs: 0, endMs: 2000 },
+      { startMs: 2600, endMs: 3100 },
+      { startMs: 3300, endMs: 6000 },
+    ]);
+    const t = alignScriptToSilences("Сайн байна уу? Өнөөдөр бид их талын тухай ярина.", 6000, speech);
+    expect(t.words[2]).toMatchObject({ text: "уу?", endMs: 2000 });
+    expect(t.words[3]!.startMs).toBe(2600);
+    for (const w of t.words) expect(w.startMs >= 2000 && w.endMs <= 2600 && w.startMs < w.endMs).toBe(false);
+    expect(t.timing).toBe("anchored");
+  });
+});

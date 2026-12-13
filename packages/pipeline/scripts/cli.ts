@@ -6,9 +6,15 @@
  *   npm run reel -- storyboard <id> [--force] first-draft storyboard.json
  *   npm run reel -- validate <id>            check storyboard against the voiceover
  *
- * Transcription options: --model large-v3|medium|small  --no-whisper (script timing only)
+ * Transcription options:
+ *   --engine whisper   faster-whisper + alignment to script.txt (default)
+ *   --engine silence   script.txt anchored to pauses measured with ffmpeg (fast, no model download)
+ *   --engine estimate  script.txt spread evenly (drafts only)
+ *   --model large-v3|medium|small
+ *   --compare-only     run Whisper, report accuracy vs script.txt and timing drift vs the
+ *                      current transcript.json, write transcript.whisper.json only
  */
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -27,7 +33,9 @@ import {
   compareToScript,
   createWhisperProvider,
   DEFAULT_CAST,
+  alignScriptToSilences,
   estimateTimingsFromScript,
+  speechFromSilencedetect,
   generateHeuristicStoryboard,
   toSrt,
 } from "../src/index";
@@ -38,7 +46,8 @@ const { positionals, values } = parseArgs({
   options: {
     force: { type: "boolean", default: false },
     model: { type: "string", default: "large-v3" },
-    "no-whisper": { type: "boolean", default: false },
+    engine: { type: "string", default: "whisper" },
+    "compare-only": { type: "boolean", default: false },
   },
 });
 const [command, id, ...rest] = positionals;
@@ -69,6 +78,13 @@ function probeDurationMs(file: string): number {
   return Math.round(secs * 1000);
 }
 
+/** Speech segments from ffmpeg silencedetect (pauses ≥ 180 ms below −35 dB). */
+function detectSpeech(file: string, durationMs: number) {
+  const res = spawnSync("ffmpeg", ["-hide_banner", "-i", file, "-af", "silencedetect=noise=-35dB:d=0.18", "-f", "null", "-"], { encoding: "utf8" });
+  if (res.status !== 0) throw new Error(`ffmpeg failed: ${res.stderr.slice(-400)}`);
+  return speechFromSilencedetect(res.stderr, durationMs);
+}
+
 async function touch(update: Partial<ReturnType<typeof ProjectSchema.parse>>) {
   const project = await loadProject();
   await writeJson(p.project, { ...project, ...update, updatedAt: new Date().toISOString() });
@@ -92,11 +108,33 @@ switch (command) {
     const script = existsSync(p.script) ? (await readFile(p.script, "utf8")).trim() : undefined;
 
     let transcript: Transcript;
-    if (values["no-whisper"]) {
-      if (!script) throw new Error("--no-whisper needs script.txt");
+    if (values.engine === "estimate") {
+      if (!script) throw new Error("--engine estimate needs script.txt");
       transcript = estimateTimingsFromScript(script, durationMs);
       console.log("Estimated timings from script.txt (no Whisper).");
-    } else {
+    } else if (values.engine === "silence") {
+      if (!script) throw new Error("--engine silence needs script.txt");
+      const speech = detectSpeech(voice, durationMs);
+      transcript = alignScriptToSilences(script, durationMs, speech);
+      console.log(`Anchored script.txt to ${speech.length} speech segments measured in the voiceover.`);
+    } else if (values["compare-only"]) {
+      const whisper = createWhisperProvider({ model: values.model, outPath: p.whisperTranscript });
+      const aligned = await whisper.transcribe({ audioPath: voice, durationMs, script });
+      const raw = TranscriptSchema.parse(await readJson(p.whisperTranscript));
+      if (script) {
+        const score = compareToScript(raw, script);
+        console.log(`Whisper (${values.model}) vs script: WER ${(score.wer * 100).toFixed(1)}% (${score.referenceWords} words).`);
+      }
+      if (existsSync(p.transcript)) {
+        const current = TranscriptSchema.parse(await readJson(p.transcript));
+        const n = Math.min(current.words.length, aligned.words.length);
+        const diffs = Array.from({ length: n }, (_, i) => Math.abs(current.words[i]!.startMs - aligned.words[i]!.startMs));
+        const mean = diffs.reduce((a, b) => a + b, 0) / Math.max(1, n);
+        console.log(`Word start difference vs current transcript.json (${current.source}): mean ${mean.toFixed(0)} ms, max ${Math.max(...diffs).toFixed(0)} ms.`);
+      }
+      console.log("Compare-only: transcript.json was not changed.");
+      break;
+    } else if (values.engine === "whisper") {
       const whisper = createWhisperProvider({ model: values.model, outPath: p.whisperTranscript });
       transcript = await whisper.transcribe({ audioPath: voice, durationMs, script });
       if (script) {
@@ -110,7 +148,11 @@ switch (command) {
       } else {
         console.log("No script.txt: subtitles use Whisper's text. Review transcript.json before the final render.");
       }
+    } else {
+      throw new Error(`Unknown --engine ${values.engine}`);
     }
+    // The audio file is the master clock, whatever engine produced the words.
+    transcript = { ...transcript, durationMs };
     await writeJson(p.transcript, transcript);
     await writeFile(p.subtitles, toSrt(transcript));
     await touch({ audio: { path: rel(voice), durationMs } });

@@ -20,6 +20,7 @@ on:
           - transcribe storyboard stills preview
           - transcribe
           - storyboard stills preview
+          - whisper-compare
       whisper_model:
         description: "Whisper model (large-v3 = most accurate, medium/small = faster)"
         type: choice
@@ -44,6 +45,8 @@ jobs:
     timeout-minutes: 120
     env:
       WHISPER_MODEL: ${{ inputs.whisper_model || 'large-v3' }}
+      # A manual run that asks for "transcribe" always re-transcribes.
+      FORCE_TRANSCRIBE: ${{ github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,7 +75,7 @@ jobs:
             done
           fi
           cat plan.txt
-          echo "needs_whisper=$(grep -q transcribe plan.txt && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "needs_whisper=$(grep -qE 'transcribe|whisper-compare' plan.txt && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
         with:

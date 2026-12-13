@@ -59,8 +59,8 @@ if (issues.some((i) => i.severity === "error")) {
   console.error("Storyboard has errors; fix storyboard.json before rendering.");
   process.exit(1);
 }
-if (mode === "final" && transcript.timing === "estimated") {
-  console.warn("WARNING: subtitles use ESTIMATED timings. Run transcription on the voiceover for exact sync.");
+if (mode === "final" && transcript.timing !== "measured") {
+  console.warn(`WARNING: subtitle timings are ${transcript.timing}, not measured word-by-word. Run Whisper transcription for exact sync.`);
 }
 
 // ---- Stage the voiceover into the Remotion public dir ---------------------

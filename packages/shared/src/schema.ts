@@ -19,6 +19,8 @@ export const TranscriptSourceSchema = z.enum([
   "whisper",
   /** Whisper word timings re-aligned onto the user's exact script. */
   "whisper+script",
+  /** Script anchored to pauses measured in the voiceover (no recogniser). */
+  "script+silence",
   /** Optional future paid adapters (disabled; never required). */
   "openai",
   "elevenlabs",
@@ -40,8 +42,11 @@ export type WordTiming = z.infer<typeof WordTimingSchema>;
 export const TranscriptSchema = z.object({
   language: z.literal("mn"),
   source: TranscriptSourceSchema,
-  /** Whether the word timings are exact (ASR / forced alignment) or estimated. */
-  timing: z.enum(["measured", "estimated"]),
+  /**
+   * measured: word timestamps from a recogniser; anchored: phrases pinned to
+   * measured pauses, words interpolated; estimated: spread over the duration.
+   */
+  timing: z.enum(["measured", "anchored", "estimated"]),
   text: z.string(),
   words: z.array(WordTimingSchema),
   durationMs: z.number().positive(),
@@ -124,7 +129,7 @@ export type Transition = z.infer<typeof TransitionSchema>;
 export const PoseSchema = z.enum(["idle", "gesture", "point", "thinking", "arms-open", "hand-on-heart"]);
 export type Pose = z.infer<typeof PoseSchema>;
 
-export const ExpressionSchema = z.enum(["neutral", "happy", "serious", "surprised", "sad", "wonder"]);
+export const ExpressionSchema = z.enum(["neutral", "happy", "serious", "surprised", "sad", "wonder", "calm"]);
 export type Expression = z.infer<typeof ExpressionSchema>;
 
 export const CharacterDefinitionSchema = z.object({
@@ -158,7 +163,18 @@ export const MotionGraphicSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("stat"), value: z.number(), prefix: z.string().default(""), suffix: z.string().default(""), label: z.string() }),
   z.object({ kind: z.literal("quote"), text: z.string(), attribution: z.string().optional() }),
   z.object({ kind: z.literal("list"), title: z.string().optional(), items: z.array(z.string()).min(1).max(5) }),
-  z.object({ kind: z.literal("emblem"), symbol: z.enum(["sun", "star", "eye", "infinity", "mountain"]), label: z.string().optional() }),
+  z.object({
+    kind: z.literal("emblem"),
+    symbol: z.enum(["sun", "star", "eye", "infinity", "mountain", "brain", "moon", "lotus"]),
+    label: z.string().optional(),
+  }),
+  /** Stacked animated waveforms (slow → fast), one highlighted in gold. */
+  z.object({
+    kind: z.literal("waves"),
+    title: z.string().optional(),
+    labels: z.array(z.string()).min(2).max(6),
+    highlight: z.number().int().min(0).optional(),
+  }),
 ]);
 export type MotionGraphic = z.infer<typeof MotionGraphicSchema>;
 
