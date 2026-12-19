@@ -8,6 +8,7 @@
  *   tsx scripts/render.ts --mode stills  --project projects/my-reel   (one frame per scene)
  *
  * Options: --out <path>  --scene <sceneId>  --concurrency <n>  --browser <chromium path>
+ *          --clean (no debug overlay on previews/stills)
  */
 import { execFileSync } from "node:child_process";
 import { copyFile, mkdir, readdir, readFile, rm } from "node:fs/promises";
@@ -41,6 +42,7 @@ const { values: args } = parseArgs({
     scene: { type: "string" },
     concurrency: { type: "string" },
     browser: { type: "string" },
+    clean: { type: "boolean", default: false },
   },
 });
 
@@ -83,7 +85,7 @@ const inputProps: ReelPropsInput = {
   storyboard,
   transcript,
   audioSrc,
-  debugOverlay: mode !== "final" && profile.debugOverlay,
+  debugOverlay: mode !== "final" && profile.debugOverlay && !args.clean,
 };
 ReelPropsSchema.parse(inputProps);
 
@@ -115,7 +117,7 @@ if (mode === "still" || mode === "stills") {
     if (!e) throw new Error(`No scene ${args.scene}`);
     frameRange = [Math.max(0, e.mountFrom), Math.min(timeline.durationInFrames - 1, e.mountFrom + e.mountDuration - 1)];
   }
-  const outputLocation = args.out ? path.resolve(args.out) : path.join(outDir, `${projectId}-${mode}${args.scene ? `-${args.scene}` : ""}.mp4`);
+  const outputLocation = args.out ? path.resolve(repoRoot, args.out) : path.join(outDir, `${projectId}-${mode}${args.scene ? `-${args.scene}` : ""}.mp4`);
   const started = Date.now();
   let lastLogged = -10;
   await renderMedia({

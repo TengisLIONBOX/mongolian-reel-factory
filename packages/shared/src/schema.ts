@@ -187,8 +187,37 @@ export const SceneLayoutSchema = z.enum([
   "motion-graphic",
   /** Kinetic typography title card. */
   "title",
+  /** A single minimalist motif (see MotifSchema); used by the "minimal-noir" style. */
+  "motif",
 ]);
 export type SceneLayout = z.infer<typeof SceneLayoutSchema>;
+
+/** Minimalist line-art motifs, one clear visual idea each. */
+export const MotifSchema = z.enum([
+  /** Head profile; five waves appear inside the mind. */
+  "mind-waves",
+  /** Five lines become one: a single slow wave across the frame, with a label. */
+  "single-wave",
+  /** The wave settles into a line; a breathing circle with slow ripples. */
+  "breath",
+  /** Night horizon, crescent moon rising over a resting figure. */
+  "moonrise",
+  /** Seated figure; inner light grows, thoughts settle into a halo that opens. */
+  "awakening",
+  /** A child's and an adult's head profile; knowledge flows into the child faster. */
+  "two-minds",
+  /** The same two heads: a strong Theta wave in the child, a faint one in the adult. */
+  "theta-compare",
+  /** A circle opens, a calm wave settles inside, new points are absorbed. */
+  "open-mind",
+  /** A figure grows from child to adult while the wave tightens from Theta to Beta. */
+  "beta-rush",
+  /** Head profile filling with a tangle of thought-lines, one per beat. */
+  "overload",
+  /** The tangle unravels into one smooth wave; light grows inside the head. */
+  "healing",
+]);
+export type Motif = z.infer<typeof MotifSchema>;
 
 export const SceneSchema = z.object({
   id: z.string().min(1),
@@ -206,6 +235,11 @@ export const SceneSchema = z.object({
   subtitle: z.string().optional(),
   /** Transition INTO this scene from the previous one (ignored on scene 0). */
   transitionIn: TransitionSchema.default({ type: "fade", durationMs: 600 }),
+  motif: MotifSchema.optional(),
+  /** Small caption-like label for a motif (e.g. "ТЕТА · 4–8 Гц"). */
+  label: z.string().optional(),
+  /** Absolute times (ms) of narration beats the animation should hit, in order. */
+  beatsMs: z.array(z.number().nonnegative()).default([]),
   /** Free-text art direction (notes for the reviewer / for Claude when editing). */
   artDirection: z.string().optional(),
   status: z.enum(["draft", "approved"]).default("draft"),
@@ -217,7 +251,8 @@ export const StoryboardSchema = z.object({
   title: z.string(),
   /** Length of the master voiceover; the video is exactly this long. */
   durationMs: z.number().positive(),
-  style: z.literal("mystic-gold").default("mystic-gold"),
+  /** mystic-gold: purple/gold illustrated; minimal-noir: black, restrained white line-art. */
+  style: z.enum(["mystic-gold", "minimal-noir"]).default("mystic-gold"),
   characters: z.array(CharacterDefinitionSchema).default([]),
   scenes: z.array(SceneSchema).min(1),
 });

@@ -12,7 +12,11 @@ import { palette } from "../theme/palette";
  * buildCaptionPages); the active word turns gold, pops slightly and glows. Positioned above the
  * bottom area that Instagram/TikTok cover with their UI.
  */
-export const CaptionTrack: React.FC<{ transcript: Transcript; style: CaptionStyle }> = ({ transcript, style }) => {
+export const CaptionTrack: React.FC<{ transcript: Transcript; style: CaptionStyle; variant?: "gold" | "minimal" }> = ({
+  transcript,
+  style,
+  variant = "gold",
+}) => {
   const { fps, height } = useVideoConfig();
   const frame = useAbsoluteFrame();
   const timeMs = (frame / fps) * 1000;
@@ -44,8 +48,8 @@ export const CaptionTrack: React.FC<{ transcript: Transcript; style: CaptionStyl
           columnGap: 24,
           rowGap: 6,
           fontFamily: fonts.body,
-          fontWeight: 800,
-          fontSize: 66,
+          fontWeight: variant === "minimal" ? 600 : 800,
+          fontSize: variant === "minimal" ? 58 : 66,
           lineHeight: 1.15,
           textAlign: "center",
         }}
@@ -54,6 +58,22 @@ export const CaptionTrack: React.FC<{ transcript: Transcript; style: CaptionStyl
           const active = timeMs >= word.startMs && timeMs < word.endMs;
           const past = timeMs >= word.endMs;
           const pop = active ? lerp(((timeMs - word.startMs) / 1000) * fps, [0, 4], [1.0, 1.05]) : 1;
+          if (variant === "minimal") {
+            // Clean white type: spoken words at full white, upcoming words dimmed. No glow, no pop.
+            return (
+              <span
+                key={i}
+                style={{
+                  display: "inline-block",
+                  color: active || past ? "rgba(242,240,235,1)" : "rgba(242,240,235,0.42)",
+                  textShadow: "0 2px 12px rgba(0,0,0,0.9)",
+                  letterSpacing: 0.5,
+                }}
+              >
+                {word.text}
+              </span>
+            );
+          }
           return (
             <span
               key={i}

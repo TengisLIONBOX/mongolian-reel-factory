@@ -9,6 +9,8 @@
  * Transcription options:
  *   --engine whisper   faster-whisper + alignment to script.txt (default)
  *   --engine silence   script.txt anchored to pauses measured with ffmpeg (fast, no model download)
+ *                      --noise -35 (dB) and --min-pause 0.18 (s) tune pause detection; for a
+ *                      narrator who barely pauses try --noise=-30 --min-pause 0.12
  *   --engine estimate  script.txt spread evenly (drafts only)
  *   --model large-v3|medium|small
  *   --compare-only     run Whisper, report accuracy vs script.txt and timing drift vs the
@@ -48,6 +50,8 @@ const { positionals, values } = parseArgs({
     model: { type: "string", default: "large-v3" },
     engine: { type: "string", default: "whisper" },
     "compare-only": { type: "boolean", default: false },
+    noise: { type: "string", default: "-35" },
+    "min-pause": { type: "string", default: "0.18" },
   },
 });
 const [command, id, ...rest] = positionals;
@@ -78,9 +82,12 @@ function probeDurationMs(file: string): number {
   return Math.round(secs * 1000);
 }
 
-/** Speech segments from ffmpeg silencedetect (pauses ≥ 180 ms below −35 dB). */
+/** Speech segments from ffmpeg silencedetect (defaults: pauses ≥ 180 ms below −35 dB). */
 function detectSpeech(file: string, durationMs: number) {
-  const res = spawnSync("ffmpeg", ["-hide_banner", "-i", file, "-af", "silencedetect=noise=-35dB:d=0.18", "-f", "null", "-"], { encoding: "utf8" });
+  const noise = Number(values.noise);
+  const minPause = Number(values["min-pause"]);
+  if (!Number.isFinite(noise) || !Number.isFinite(minPause)) throw new Error("--noise and --min-pause must be numbers");
+  const res = spawnSync("ffmpeg", ["-hide_banner", "-i", file, "-af", `silencedetect=noise=${noise}dB:d=${minPause}`, "-f", "null", "-"], { encoding: "utf8" });
   if (res.status !== 0) throw new Error(`ffmpeg failed: ${res.stderr.slice(-400)}`);
   return speechFromSilencedetect(res.stderr, durationMs);
 }

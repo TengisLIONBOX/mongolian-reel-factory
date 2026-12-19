@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "title": "Хүүхдийн тархи ба Тета",
+  "durationMs": 32731,
+  "style": "minimal-noir",
+  "characters": [],
+  "scenes": [
+    {
+      "id": "s01",
+      "startMs": 0,
+      "endMs": 4508,
+      "narration": "Хүүхдүүд яагаад том хүмүүсийг бодвол юм сурахдаа илүү хурдан байдаг вэ?",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "static",
+        "intensity": 0
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 600
+      },
+      "motif": "two-minds",
+      "beatsMs": [
+        3569
+      ],
+      "artDirection": "IDEA: who learns faster? A child's and an adult's head profile draw themselves side by side on one baseline. Toward “хурдан” points of light fall in: the child's head fills quickly, the adult's slowly.",
+      "status": "draft"
+    },
+    {
+      "id": "s02",
+      "startMs": 4508,
+      "endMs": 10965,
+      "narration": "Судлаачид хэлэхдээ хүүхдийн тархинд Тета долгион том хүнийхээс хавьгүй илүү давамгайлдаг гэж үздэг.",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "push-in",
+        "intensity": 0.15
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 400
+      },
+      "motif": "theta-compare",
+      "label": "ТЕТА",
+      "beatsMs": [
+        7001
+      ],
+      "artDirection": "IDEA: Theta dominates the child's brain. Same two heads. On “Тета” a large, slow wave swells inside the child's head, whose outline glows; the adult's wave shrinks to a faint trace and its outline dims. Label “ТЕТА” under the child.",
+      "status": "draft"
+    },
+    {
+      "id": "s03",
+      "startMs": 10965,
+      "endMs": 18635,
+      "narration": "Тэгвэл Тета долгион бол тархи хамгийн нээлттэй, тайван, шинэ мэдээллийг шингээхэд бэлэн байдаг төлөв юм.",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "static",
+        "intensity": 0
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 600
+      },
+      "motif": "open-mind",
+      "beatsMs": [
+        14314,
+        14842,
+        15379
+      ],
+      "artDirection": "IDEA: open, calm, absorbing. A breathing ring with a restless line inside. On “нээлттэй” the ring opens at the top; on “тайван” the line slows into a calm wave; on “шинэ мэдээллийг” points of light funnel in through the opening and the centre brightens.",
+      "status": "draft"
+    },
+    {
+      "id": "s04",
+      "startMs": 18635,
+      "endMs": 24802,
+      "narration": "Харин хүн өсөж томрохын хэрээр өдөржин ачаалалтай Бета долгионы төлөвт амьдардаг болдог.",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "push-in",
+        "intensity": 0.12
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 600
+      },
+      "motif": "beta-rush",
+      "label": "БЕТА · 13–30 Гц",
+      "beatsMs": [
+        19309,
+        22105
+      ],
+      "artDirection": "IDEA: growing up into Beta. A small figure grows into an adult on “өсөж томрохын”, while the slow wave above it tightens into a fast, restless Beta line on “Бета”. Label “БЕТА · 13–30 Гц”.",
+      "status": "draft"
+    },
+    {
+      "id": "s05",
+      "startMs": 24802,
+      "endMs": 27655,
+      "narration": "Ажил, санаа зовнил, стресс бүхэн.",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "push-in",
+        "intensity": 0.25
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 300
+      },
+      "motif": "overload",
+      "beatsMs": [
+        24907,
+        25555,
+        26689
+      ],
+      "artDirection": "IDEA: overload. One large head profile. A tangle of thought-lines scribbles itself inside on each word: “Ажил”, “санаа зовнил”, “стресс”. The head trembles slightly as the tangle thickens.",
+      "status": "draft"
+    },
+    {
+      "id": "s06",
+      "startMs": 27655,
+      "endMs": 32731,
+      "narration": "Бид энэхүү төлөвийг ашиглан таныг дотроос тань анагааж, эмчилж чадна.",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "drift",
+        "intensity": 0.1
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 600
+      },
+      "motif": "healing",
+      "beatsMs": [
+        30787
+      ],
+      "artDirection": "IDEA: healing from within. The same head: the three tangles unravel and merge into one smooth Theta wave. On “анагааж” a soft light grows inside the head, the outline glows and quiet ripples spread outward.",
+      "status": "draft"
+    }
+  ]
+}

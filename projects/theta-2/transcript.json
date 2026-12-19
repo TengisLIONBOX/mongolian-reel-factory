@@ -1,0 +1,405 @@
+{
+  "language": "mn",
+  "source": "script+silence",
+  "timing": "anchored",
+  "text": "Хүүхдүүд яагаад том хүмүүсийг бодвол юм сурахдаа илүү хурдан байдаг вэ? Судлаачид хэлэхдээ хүүхдийн тархинд Тета долгион том хүнийхээс хавьгүй илүү давамгайлдаг гэж үздэг. Тэгвэл Тета долгион бол тархи хамгийн нээлттэй, тайван, шинэ мэдээллийг шингээхэд бэлэн байдаг төлөв юм. Харин хүн өсөж томрохын хэрээр өдөржин ачаалалтай Бета долгионы төлөвт амьдардаг болдог. Ажил, санаа зовнил, стресс бүхэн. Бид энэхүү төлөвийг ашиглан таныг дотроос тань анагааж, эмчилж чадна.",
+  "words": [
+    {
+      "text": "Хүүхдүүд",
+      "startMs": 0,
+      "endMs": 447,
+      "confidence": null
+    },
+    {
+      "text": "яагаад",
+      "startMs": 447,
+      "endMs": 969,
+      "confidence": null
+    },
+    {
+      "text": "том",
+      "startMs": 969,
+      "endMs": 1118,
+      "confidence": null
+    },
+    {
+      "text": "хүмүүсийг",
+      "startMs": 1118,
+      "endMs": 1774,
+      "confidence": null
+    },
+    {
+      "text": "бодвол",
+      "startMs": 1774,
+      "endMs": 2072,
+      "confidence": null
+    },
+    {
+      "text": "юм",
+      "startMs": 2072,
+      "endMs": 2430,
+      "confidence": null
+    },
+    {
+      "text": "сурахдаа",
+      "startMs": 2430,
+      "endMs": 2952,
+      "confidence": null
+    },
+    {
+      "text": "илүү",
+      "startMs": 2952,
+      "endMs": 3569,
+      "confidence": null
+    },
+    {
+      "text": "хурдан",
+      "startMs": 3569,
+      "endMs": 3997,
+      "confidence": null
+    },
+    {
+      "text": "байдаг",
+      "startMs": 3997,
+      "endMs": 4221,
+      "confidence": null
+    },
+    {
+      "text": "вэ?",
+      "startMs": 4221,
+      "endMs": 4370,
+      "confidence": null
+    },
+    {
+      "text": "Судлаачид",
+      "startMs": 4645,
+      "endMs": 5325,
+      "confidence": null
+    },
+    {
+      "text": "хэлэхдээ",
+      "startMs": 5325,
+      "endMs": 6126,
+      "confidence": null
+    },
+    {
+      "text": "хүүхдийн",
+      "startMs": 6126,
+      "endMs": 6612,
+      "confidence": null
+    },
+    {
+      "text": "тархинд",
+      "startMs": 6612,
+      "endMs": 7001,
+      "confidence": null
+    },
+    {
+      "text": "Тета",
+      "startMs": 7001,
+      "endMs": 7390,
+      "confidence": null
+    },
+    {
+      "text": "долгион",
+      "startMs": 7390,
+      "endMs": 7876,
+      "confidence": null
+    },
+    {
+      "text": "том",
+      "startMs": 7876,
+      "endMs": 8070,
+      "confidence": null
+    },
+    {
+      "text": "хүнийхээс",
+      "startMs": 8070,
+      "endMs": 8750,
+      "confidence": null
+    },
+    {
+      "text": "хавьгүй",
+      "startMs": 8750,
+      "endMs": 9042,
+      "confidence": null
+    },
+    {
+      "text": "илүү",
+      "startMs": 9042,
+      "endMs": 9528,
+      "confidence": null
+    },
+    {
+      "text": "давамгайлдаг",
+      "startMs": 9528,
+      "endMs": 10208,
+      "confidence": null
+    },
+    {
+      "text": "гэж",
+      "startMs": 10208,
+      "endMs": 10402,
+      "confidence": null
+    },
+    {
+      "text": "үздэг.",
+      "startMs": 10402,
+      "endMs": 10791,
+      "confidence": null
+    },
+    {
+      "text": "Тэгвэл",
+      "startMs": 11139,
+      "endMs": 11667,
+      "confidence": null
+    },
+    {
+      "text": "Тета",
+      "startMs": 11667,
+      "endMs": 12195,
+      "confidence": null
+    },
+    {
+      "text": "долгион",
+      "startMs": 12195,
+      "endMs": 12994,
+      "confidence": null
+    },
+    {
+      "text": "бол",
+      "startMs": 12994,
+      "endMs": 13258,
+      "confidence": null
+    },
+    {
+      "text": "тархи",
+      "startMs": 13258,
+      "endMs": 13786,
+      "confidence": null
+    },
+    {
+      "text": "хамгийн",
+      "startMs": 13786,
+      "endMs": 14314,
+      "confidence": null
+    },
+    {
+      "text": "нээлттэй,",
+      "startMs": 14314,
+      "endMs": 14842,
+      "confidence": null
+    },
+    {
+      "text": "тайван,",
+      "startMs": 14842,
+      "endMs": 15238,
+      "confidence": null
+    },
+    {
+      "text": "шинэ",
+      "startMs": 15379,
+      "endMs": 15724,
+      "confidence": null
+    },
+    {
+      "text": "мэдээллийг",
+      "startMs": 15724,
+      "endMs": 16329,
+      "confidence": null
+    },
+    {
+      "text": "шингээхэд",
+      "startMs": 16329,
+      "endMs": 17249,
+      "confidence": null
+    },
+    {
+      "text": "бэлэн",
+      "startMs": 17249,
+      "endMs": 17595,
+      "confidence": null
+    },
+    {
+      "text": "байдаг",
+      "startMs": 17595,
+      "endMs": 17996,
+      "confidence": null
+    },
+    {
+      "text": "төлөв",
+      "startMs": 17996,
+      "endMs": 18341,
+      "confidence": null
+    },
+    {
+      "text": "юм.",
+      "startMs": 18341,
+      "endMs": 18514,
+      "confidence": null
+    },
+    {
+      "text": "Харин",
+      "startMs": 18756,
+      "endMs": 19125,
+      "confidence": null
+    },
+    {
+      "text": "хүн",
+      "startMs": 19125,
+      "endMs": 19309,
+      "confidence": null
+    },
+    {
+      "text": "өсөж",
+      "startMs": 19309,
+      "endMs": 19799,
+      "confidence": null
+    },
+    {
+      "text": "томрохын",
+      "startMs": 19799,
+      "endMs": 20353,
+      "confidence": null
+    },
+    {
+      "text": "хэрээр",
+      "startMs": 20353,
+      "endMs": 20814,
+      "confidence": null
+    },
+    {
+      "text": "өдөржин",
+      "startMs": 20814,
+      "endMs": 21367,
+      "confidence": null
+    },
+    {
+      "text": "ачаалалтай",
+      "startMs": 21367,
+      "endMs": 22105,
+      "confidence": null
+    },
+    {
+      "text": "Бета",
+      "startMs": 22105,
+      "endMs": 22632,
+      "confidence": null
+    },
+    {
+      "text": "долгионы",
+      "startMs": 22632,
+      "endMs": 23278,
+      "confidence": null
+    },
+    {
+      "text": "төлөвт",
+      "startMs": 23278,
+      "endMs": 23647,
+      "confidence": null
+    },
+    {
+      "text": "амьдардаг",
+      "startMs": 23647,
+      "endMs": 24327,
+      "confidence": null
+    },
+    {
+      "text": "болдог.",
+      "startMs": 24327,
+      "endMs": 24696,
+      "confidence": null
+    },
+    {
+      "text": "Ажил,",
+      "startMs": 24907,
+      "endMs": 25425,
+      "confidence": null
+    },
+    {
+      "text": "санаа",
+      "startMs": 25555,
+      "endMs": 26057,
+      "confidence": null
+    },
+    {
+      "text": "зовнил,",
+      "startMs": 26057,
+      "endMs": 26458,
+      "confidence": null
+    },
+    {
+      "text": "стресс",
+      "startMs": 26689,
+      "endMs": 26965,
+      "confidence": null
+    },
+    {
+      "text": "бүхэн.",
+      "startMs": 26965,
+      "endMs": 27518,
+      "confidence": null
+    },
+    {
+      "text": "Бид",
+      "startMs": 27791,
+      "endMs": 27966,
+      "confidence": null
+    },
+    {
+      "text": "энэхүү",
+      "startMs": 27966,
+      "endMs": 28578,
+      "confidence": null
+    },
+    {
+      "text": "төлөвийг",
+      "startMs": 28578,
+      "endMs": 29103,
+      "confidence": null
+    },
+    {
+      "text": "ашиглан",
+      "startMs": 29103,
+      "endMs": 29627,
+      "confidence": null
+    },
+    {
+      "text": "таныг",
+      "startMs": 29627,
+      "endMs": 30175,
+      "confidence": null
+    },
+    {
+      "text": "дотроос",
+      "startMs": 30175,
+      "endMs": 30612,
+      "confidence": null
+    },
+    {
+      "text": "тань",
+      "startMs": 30612,
+      "endMs": 30787,
+      "confidence": null
+    },
+    {
+      "text": "анагааж,",
+      "startMs": 30787,
+      "endMs": 31399,
+      "confidence": null
+    },
+    {
+      "text": "эмчилж",
+      "startMs": 31399,
+      "endMs": 31749,
+      "confidence": null
+    },
+    {
+      "text": "чадна.",
+      "startMs": 31749,
+      "endMs": 32263,
+      "confidence": null
+    }
+  ],
+  "durationMs": 32731
+}

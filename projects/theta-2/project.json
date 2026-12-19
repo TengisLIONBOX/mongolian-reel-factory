@@ -1,0 +1,11 @@
+{
+  "id": "theta-2",
+  "title": "Хүүхдийн тархи ба Тета",
+  "createdAt": "2026-12-19T07:59:27.751Z",
+  "updatedAt": "2026-12-19T08:04:10.238Z",
+  "audio": {
+    "path": "projects/theta-2/voiceover.mp3",
+    "durationMs": 32731
+  },
+  "renders": []
+}

@@ -64,6 +64,7 @@ export function generateHeuristicStoryboard(transcript: Transcript, opts: Heuris
       camera: { move: cameras[i % cameras.length]!, intensity: 0.5 },
       characters: [],
       transitionIn: { type: transitions[i % transitions.length]!, durationMs: 700 },
+      beatsMs: [],
       status: "draft",
     };
 

@@ -2,59 +2,33 @@
   "version": 1,
   "title": "Тета долгион",
   "durationMs": 24999,
-  "style": "mystic-gold",
-  "characters": [
-    {
-      "id": "naraa",
-      "name": "Нараа",
-      "palette": {
-        "skin": "#e8b48f",
-        "hair": "#1c1020",
-        "outfit": "#5b2a9e",
-        "outfitTrim": "#d99a2b"
-      },
-      "hairStyle": "braid",
-      "outfit": "deel"
-    },
-    {
-      "id": "bat",
-      "name": "Бат",
-      "palette": {
-        "skin": "#d9a07a",
-        "hair": "#140b14",
-        "outfit": "#1f3f7a",
-        "outfitTrim": "#c8892a"
-      },
-      "hairStyle": "short",
-      "outfit": "deel"
-    }
-  ],
+  "style": "minimal-noir",
+  "characters": [],
   "scenes": [
     {
       "id": "s01",
       "startMs": 0,
       "endMs": 4194,
       "narration": "Таны тархи өдөржин 5 өөр долгионоор ажилладаг гэдгийг та мэдэх үү?",
-      "layout": "motion-graphic",
+      "layout": "motif",
       "background": {
         "kind": "procedural",
-        "preset": "nebula"
+        "preset": "void"
       },
       "camera": {
-        "move": "push-in",
-        "intensity": 0.7
+        "move": "static",
+        "intensity": 0
       },
       "characters": [],
-      "graphic": {
-        "kind": "emblem",
-        "symbol": "brain",
-        "label": "5 долгион"
-      },
       "transitionIn": {
         "type": "fade",
         "durationMs": 600
       },
-      "artDirection": "Hook. The brain outline draws itself in gold while sparks orbit; '5 долгион' reveals as the number is spoken.",
+      "motif": "mind-waves",
+      "beatsMs": [
+        1161
+      ],
+      "artDirection": "IDEA: five waves live inside your mind. A head profile draws itself in one white line; on “5” five fine waves appear inside it, slow to fast.",
       "status": "draft"
     },
     {
@@ -62,32 +36,26 @@
       "startMs": 4194,
       "endMs": 6076,
       "narration": "Тэдний нэг нь Тета долгион юм.",
-      "layout": "motion-graphic",
+      "layout": "motif",
       "background": {
         "kind": "procedural",
         "preset": "void"
       },
       "camera": {
-        "move": "drift",
-        "intensity": 0.4
+        "move": "push-in",
+        "intensity": 0.2
       },
       "characters": [],
-      "graphic": {
-        "kind": "waves",
-        "labels": [
-          "Дельта",
-          "Тета",
-          "Альфа",
-          "Бета",
-          "Гамма"
-        ],
-        "highlight": 1
-      },
       "transitionIn": {
-        "type": "zoom-through",
-        "durationMs": 600
+        "type": "fade",
+        "durationMs": 500
       },
-      "artDirection": "Dive into the brain: five waves draw in, slow to fast; Theta brightens to gold, the others dim.",
+      "motif": "single-wave",
+      "label": "ТЕТА · 4–8 Гц",
+      "beatsMs": [
+        5008
+      ],
+      "artDirection": "IDEA: one of them. Four lines fade away; the Theta wave remains, grows and slows across the frame. A small spaced label appears on “Тета”.",
       "status": "draft"
     },
     {
@@ -95,32 +63,23 @@
       "startMs": 6076,
       "endMs": 8846,
       "narration": "Энэ нь хамгийн гүн амралтын долгионуудын нэг юм.",
-      "layout": "character",
+      "layout": "motif",
       "background": {
         "kind": "procedural",
-        "preset": "nebula"
+        "preset": "void"
       },
       "camera": {
-        "move": "pull-out",
-        "intensity": 0.5
+        "move": "static",
+        "intensity": 0
       },
-      "characters": [
-        {
-          "characterId": "naraa",
-          "pose": "hand-on-heart",
-          "expression": "calm",
-          "position": "center",
-          "facing": "right",
-          "speaking": false,
-          "enter": "fade"
-        }
-      ],
-      "title": "Гүн амралт",
+      "characters": [],
       "transitionIn": {
-        "type": "light-leak",
-        "durationMs": 900
+        "type": "fade",
+        "durationMs": 600
       },
-      "artDirection": "Stillness. Eyes closed, gentle breathing, warm light leak washes in.",
+      "motif": "breath",
+      "beatsMs": [],
+      "artDirection": "IDEA: deep rest. The wave lies down into a still line; a single circle draws itself and breathes on a 4-second cycle, with faint ripples.",
       "status": "draft"
     },
     {
@@ -128,144 +87,51 @@
       "startMs": 8846,
       "endMs": 13636,
       "narration": "Бидний тархи унтахын өмнө яг энэ Тета долгионд өөрийн мэдэлгүй орсон байдаг.",
-      "layout": "environment",
+      "layout": "motif",
       "background": {
         "kind": "procedural",
-        "preset": "steppe-night"
+        "preset": "void"
       },
       "camera": {
-        "move": "pan-left",
-        "intensity": 0.45
+        "move": "drift",
+        "intensity": 0.15
       },
       "characters": [],
-      "title": "Унтахын өмнө",
       "transitionIn": {
         "type": "dip-to-black",
-        "durationMs": 800
+        "durationMs": 900
       },
-      "artDirection": "Night falls (dip to black). Wide steppe under the moon, ger doors flickering — the moment before sleep.",
+      "motif": "moonrise",
+      "beatsMs": [],
+      "artDirection": "IDEA: before sleep. Dip to black; a horizon line, a resting figure breathing, a crescent moon slowly rising, the Theta wave passing faintly above.",
       "status": "draft"
     },
     {
       "id": "s05",
       "startMs": 13636,
-      "endMs": 15916,
-      "narration": "Харин бид энэ төлвийг ашиглан",
-      "layout": "character",
+      "endMs": 24999,
+      "narration": "Харин бид энэ төлвийг ашиглан өөрийн дотоод итгэл үнэмшил, бодлоо ойлгож, сэтгэл санаагаа тайвшруулж, амьдралдаа хэрэгтэй өөрчлөлтөө хийх боломжтой.",
+      "layout": "motif",
       "background": {
         "kind": "procedural",
-        "preset": "sanctum"
+        "preset": "void"
       },
       "camera": {
         "move": "push-in",
-        "intensity": 0.55
-      },
-      "characters": [
-        {
-          "characterId": "bat",
-          "pose": "thinking",
-          "expression": "wonder",
-          "position": "center",
-          "facing": "left",
-          "speaking": true,
-          "enter": "rise"
-        }
-      ],
-      "transitionIn": {
-        "type": "wipe",
-        "durationMs": 700
-      },
-      "artDirection": "The turn: a golden wipe reveals the inner world; Бат considers what this state makes possible.",
-      "status": "draft"
-    },
-    {
-      "id": "s06",
-      "startMs": 15916,
-      "endMs": 19996,
-      "narration": "өөрийн дотоод итгэл үнэмшил, бодлоо ойлгож,",
-      "layout": "motion-graphic",
-      "background": {
-        "kind": "procedural",
-        "preset": "sanctum"
-      },
-      "camera": {
-        "move": "drift",
-        "intensity": 0.4
+        "intensity": 0.2
       },
       "characters": [],
-      "graphic": {
-        "kind": "list",
-        "title": "Дотоод ертөнц",
-        "items": [
-          "Итгэл үнэмшил",
-          "Бодол санаа"
-        ]
-      },
-      "transitionIn": {
-        "type": "slide-up",
-        "durationMs": 600
-      },
-      "artDirection": "Each item appears as it is spoken.",
-      "status": "draft"
-    },
-    {
-      "id": "s07",
-      "startMs": 19996,
-      "endMs": 21814,
-      "narration": "сэтгэл санаагаа тайвшруулж,",
-      "layout": "motion-graphic",
-      "background": {
-        "kind": "procedural",
-        "preset": "nebula"
-      },
-      "camera": {
-        "move": "rise",
-        "intensity": 0.35
-      },
-      "characters": [],
-      "graphic": {
-        "kind": "emblem",
-        "symbol": "lotus",
-        "label": "Тайван сэтгэл"
-      },
       "transitionIn": {
         "type": "fade",
-        "durationMs": 500
+        "durationMs": 1000
       },
-      "artDirection": "A lotus blooms in gold line-work — calm.",
-      "status": "draft"
-    },
-    {
-      "id": "s08",
-      "startMs": 21814,
-      "endMs": 24999,
-      "narration": "амьдралдаа хэрэгтэй өөрчлөлтөө хийх боломжтой.",
-      "layout": "character",
-      "background": {
-        "kind": "procedural",
-        "preset": "dawn"
-      },
-      "camera": {
-        "move": "rise",
-        "intensity": 0.55
-      },
-      "characters": [
-        {
-          "characterId": "naraa",
-          "pose": "arms-open",
-          "expression": "happy",
-          "position": "center",
-          "facing": "right",
-          "speaking": true,
-          "enter": "rise"
-        }
+      "motif": "awakening",
+      "beatsMs": [
+        16171,
+        20285,
+        21925
       ],
-      "title": "Өөрчлөлт",
-      "transitionIn": {
-        "type": "gold-flash",
-        "durationMs": 600
-      },
-      "artDirection": "Climax: gold flash into sunrise; open, hopeful ending.",
+      "artDirection": "IDEA: inner light grows. A seated figure draws in. On “өөрийн дотоод итгэл үнэмшил” thought-lines orbit the head; on “сэтгэл санаагаа тайвшруулж” they slow and settle into a halo; on “амьдралдаа … өөрчлөлтөө” the halo opens wide, the inner light brightens and a horizon line extends.",
       "status": "draft"
     }
   ]
