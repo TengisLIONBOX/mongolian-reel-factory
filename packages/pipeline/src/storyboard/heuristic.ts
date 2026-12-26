@@ -96,7 +96,7 @@ export function generateHeuristicStoryboard(transcript: Transcript, opts: Heuris
     return scene;
   });
 
-  return { version: 1, title: opts.title, durationMs: transcript.durationMs, style: "mystic-gold", characters: opts.characters, scenes };
+  return { version: 1, title: opts.title, durationMs: transcript.durationMs, style: "mystic-gold", format: "reel", characters: opts.characters, scenes };
 }
 
 function chunkWords(words: WordTiming[], target: number, max: number): Chunk[] {

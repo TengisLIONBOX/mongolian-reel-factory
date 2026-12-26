@@ -173,6 +173,9 @@ export function validateStoryboard(storyboard: Storyboard, audioDurationMs?: num
     if (scene.layout === "motion-graphic" && !scene.graphic) {
       issues.push({ severity: "error", sceneId: scene.id, message: "Motion-graphic layout requires a graphic." });
     }
+    if (scene.layout === "explainer" && !scene.explainer) {
+      issues.push({ severity: "error", sceneId: scene.id, message: "Explainer layout requires an explainer spec." });
+    }
     if (scene.layout === "motif" && !scene.motif) {
       issues.push({ severity: "error", sceneId: scene.id, message: "Motif layout requires a motif." });
     }

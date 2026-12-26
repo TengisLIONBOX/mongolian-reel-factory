@@ -1,6 +1,6 @@
 import React from "react";
 import { Composition, Still, type CalculateMetadataFunction } from "remotion";
-import { COMPOSITION_ID, REEL_FORMAT, ReelPropsSchema, type ReelPropsInput } from "@reel/shared";
+import { COMPOSITION_ID, FORMATS, REEL_FORMAT, ReelPropsSchema, type ReelPropsInput } from "@reel/shared";
 import { Reel } from "./compositions/Reel";
 import { CharacterSheet } from "./compositions/CharacterSheet";
 import demoStoryboard from "../../../projects/demo/storyboard.json";
@@ -16,8 +16,13 @@ const demoProps = {
 /** The voiceover length decides the video length. */
 const calculateMetadata: CalculateMetadataFunction<ReelPropsInput> = ({ props }) => {
   const parsed = ReelPropsSchema.parse(props);
+  // The storyboard's format decides the frame size (vertical reel or 16:9).
+  const format = FORMATS[parsed.storyboard.format];
   return {
-    durationInFrames: Math.max(1, Math.round((parsed.storyboard.durationMs / 1000) * REEL_FORMAT.fps)),
+    width: format.width,
+    height: format.height,
+    fps: format.fps,
+    durationInFrames: Math.max(1, Math.round((parsed.storyboard.durationMs / 1000) * format.fps)),
     props,
   };
 };

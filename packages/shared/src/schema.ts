@@ -189,6 +189,8 @@ export const SceneLayoutSchema = z.enum([
   "title",
   /** A single minimalist motif (see MotifSchema); used by the "minimal-noir" style. */
   "motif",
+  /** An infographic template (see ExplainerSchema); used by the "infographic" style. */
+  "explainer",
 ]);
 export type SceneLayout = z.infer<typeof SceneLayoutSchema>;
 
@@ -219,6 +221,35 @@ export const MotifSchema = z.enum([
 ]);
 export type Motif = z.infer<typeof MotifSchema>;
 
+/**
+ * Infographic building blocks for the "infographic" style (16:9 explainers).
+ * Elements appear on the scene's beatsMs, in order (element i on beat i).
+ * On-screen text should be taken from the script; it is never narration.
+ */
+export const ExplainerTermSchema = z.discriminatedUnion("type", [
+  /** Grid of dots or person icons that light up progressively. */
+  z.object({ type: z.literal("dots"), rows: z.number().int().min(1).max(30), cols: z.number().int().min(1).max(40), icon: z.enum(["dot", "person"]).default("dot"), lit: z.number().min(0).max(1).default(1), label: z.string().optional() }),
+  /** A number that counts up. */
+  z.object({ type: z.literal("number"), value: z.number(), from: z.number().default(0), prefix: z.string().default(""), suffix: z.string().default(""), label: z.string().optional() }),
+  /** A goal ring that fills to `value` (0..1) and shows a check at full. */
+  z.object({ type: z.literal("goal"), value: z.number().min(0).max(1).default(1), label: z.string().optional() }),
+  /** Plain bold text. */
+  z.object({ type: z.literal("text"), text: z.string(), label: z.string().optional() }),
+]);
+export type ExplainerTerm = z.infer<typeof ExplainerTermSchema>;
+
+export const ExplainerSchema = z.discriminatedUnion("kind", [
+  /** Big headline; `highlight` words glow cyan. */
+  z.object({ kind: z.literal("headline"), text: z.string(), highlight: z.array(z.string()).default([]), kicker: z.string().optional() }),
+  /** Terms joined by operators, e.g. people × amount = goal. operators.length = terms.length - 1. */
+  z.object({ kind: z.literal("equation"), terms: z.array(ExplainerTermSchema).min(1).max(4), operators: z.array(z.string()).default([]), kicker: z.string().optional() }),
+  /** A single large term (counter, grid or goal) with an optional caption. */
+  z.object({ kind: z.literal("focus"), term: ExplainerTermSchema, kicker: z.string().optional() }),
+  /** Horizontal bars for a comparison. */
+  z.object({ kind: z.literal("bars"), items: z.array(z.object({ label: z.string(), value: z.number().nonnegative(), display: z.string().optional() })).min(1).max(6), kicker: z.string().optional() }),
+]);
+export type Explainer = z.infer<typeof ExplainerSchema>;
+
 export const SceneSchema = z.object({
   id: z.string().min(1),
   startMs: z.number().nonnegative(),
@@ -236,6 +267,8 @@ export const SceneSchema = z.object({
   /** Transition INTO this scene from the previous one (ignored on scene 0). */
   transitionIn: TransitionSchema.default({ type: "fade", durationMs: 600 }),
   motif: MotifSchema.optional(),
+  /** Infographic template for layout "explainer". */
+  explainer: ExplainerSchema.optional(),
   /** Small caption-like label for a motif (e.g. "ТЕТА · 4–8 Гц"). */
   label: z.string().optional(),
   /** Absolute times (ms) of narration beats the animation should hit, in order. */
@@ -252,7 +285,9 @@ export const StoryboardSchema = z.object({
   /** Length of the master voiceover; the video is exactly this long. */
   durationMs: z.number().positive(),
   /** mystic-gold: purple/gold illustrated; minimal-noir: black, restrained white line-art. */
-  style: z.enum(["mystic-gold", "minimal-noir"]).default("mystic-gold"),
+  style: z.enum(["mystic-gold", "minimal-noir", "infographic"]).default("mystic-gold"),
+  /** reel: 1080×1920 vertical; landscape: 1920×1080 (YouTube, presentations). */
+  format: z.enum(["reel", "landscape"]).default("reel"),
   characters: z.array(CharacterDefinitionSchema).default([]),
   scenes: z.array(SceneSchema).min(1),
 });

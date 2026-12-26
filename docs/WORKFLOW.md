@@ -84,6 +84,27 @@ yuv420p, AAC 320 kbps, ready for Instagram Reels, TikTok and YouTube Shorts.
 
 Artifacts expire after 14 days, so download your finals promptly.
 
+## 16:9 explainers (YouTube, presentations)
+
+The same pipeline renders horizontal 1920×1080, 30 fps explainers. A storyboard
+with `"format": "landscape"` switches the frame size, subtitle layout (longer
+lines, lower, 14 % side margins) and render settings; `"style": "infographic"`
+uses the navy/cyan motion-graphics look (`packages/video/src/infographic/`).
+
+Put the files here (one folder per video):
+
+```
+projects/<project-id>/voiceover.mp3   your recorded voice-over (wav/mp3/m4a)
+projects/<project-id>/script.txt      the exact Mongolian narration (UTF-8)
+```
+
+Scenes use `"layout": "explainer"` with one infographic template each:
+`headline` (big text, highlighted words), `equation` (terms joined by × = …),
+`focus` (one large counter, dot grid or goal ring) and `bars` (comparison).
+Elements enter on the scene's `beatsMs` — the times of the words that say them.
+On-screen labels are taken from the script; narration is never added.
+Example: `projects/dono-1` and `packages/pipeline/scripts/storyboard-dono-1.ts`.
+
 ## Rendering inside a Claude Code cloud session
 
 The same commands work in a cloud session (no GitHub Actions minutes needed):

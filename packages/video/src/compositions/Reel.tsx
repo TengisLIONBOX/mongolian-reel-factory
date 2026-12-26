@@ -6,6 +6,8 @@ import { FilmGrain, Vignette } from "../atmosphere/Finish";
 import { AbsoluteFrameContext, NarrationContext, SceneTimingContext } from "../lib/time";
 import { SceneView } from "../scenes/SceneView";
 import { MotifView } from "../minimal/Motifs";
+import { ExplainerView } from "../infographic/Explainer";
+import { info } from "../infographic/style";
 import { TRANSITIONS } from "../transitions/transitions";
 import { loadFonts } from "../theme/fonts";
 import { palette } from "../theme/palette";
@@ -24,18 +26,22 @@ export const Reel: React.FC<ReelPropsInput> = (raw) => {
   const frame = useCurrentFrame();
   const timeline = useMemo(() => computeTimeline(props.storyboard, fps), [props.storyboard, fps]);
   const minimal = props.storyboard.style === "minimal-noir";
+  const infographic = props.storyboard.style === "infographic";
+  const background = infographic ? info.bgEdge : minimal ? "#050505" : palette.ink;
 
   return (
     <AbsoluteFrameContext.Provider value={frame}>
       <NarrationContext.Provider value={props.transcript.words}>
-        <AbsoluteFill style={{ backgroundColor: minimal ? "#050505" : palette.ink }}>
+        <AbsoluteFill style={{ backgroundColor: background }}>
           {props.audioSrc && <Audio src={/^https?:\/\//.test(props.audioSrc) ? props.audioSrc : staticFile(props.audioSrc)} />}
 
           {timeline.entries.map((entry) => (
             <Sequence key={entry.scene.id} from={entry.mountFrom} durationInFrames={entry.mountDuration} name={entry.scene.id}>
               <SceneTimingContext.Provider value={{ leadIn: entry.startFrame - entry.mountFrom, duration: entry.endFrame - entry.startFrame, mounted: entry.mountDuration }}>
                 <TransitionWrapper entry={entry} frame={frame}>
-                  {entry.scene.layout === "motif" ? (
+                  {entry.scene.layout === "explainer" ? (
+                    <ExplainerView scene={entry.scene} />
+                  ) : entry.scene.layout === "motif" ? (
                     <MotifView scene={entry.scene} />
                   ) : (
                     <SceneView scene={entry.scene} characters={props.storyboard.characters} />
@@ -56,9 +62,9 @@ export const Reel: React.FC<ReelPropsInput> = (raw) => {
             );
           })}
 
-          <Vignette strength={minimal ? 0.6 : 0.85} />
-          {props.captions.enabled && <CaptionTrack transcript={props.transcript} style={props.captions} variant={minimal ? "minimal" : "gold"} />}
-          <FilmGrain opacity={minimal ? 0.05 : 0.07} />
+          <Vignette strength={infographic ? 0.45 : minimal ? 0.6 : 0.85} />
+          {props.captions.enabled && <CaptionTrack transcript={props.transcript} style={props.captions} variant={infographic ? "cyan" : minimal ? "minimal" : "gold"} />}
+          <FilmGrain opacity={infographic ? 0.03 : minimal ? 0.05 : 0.07} />
           {props.debugOverlay && <DebugOverlay timeline={timeline} />}
         </AbsoluteFill>
       </NarrationContext.Provider>

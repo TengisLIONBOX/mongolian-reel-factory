@@ -19,9 +19,10 @@ import { bundle } from "@remotion/bundler";
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import {
   AUDIO_EXTENSIONS,
+  CAPTION_DEFAULTS,
+  FORMATS,
   COMPOSITION_ID,
   computeTimeline,
-  REEL_FORMAT,
   RENDER_PROFILES,
   ReelPropsSchema,
   StoryboardSchema,
@@ -85,6 +86,7 @@ const inputProps: ReelPropsInput = {
   storyboard,
   transcript,
   audioSrc,
+  captions: CAPTION_DEFAULTS[storyboard.format],
   debugOverlay: mode !== "final" && profile.debugOverlay && !args.clean,
 };
 ReelPropsSchema.parse(inputProps);
@@ -97,7 +99,7 @@ const composition = await selectComposition({ serveUrl, id: COMPOSITION_ID, inpu
 const outDir = path.join(repoRoot, "out", projectId);
 await mkdir(outDir, { recursive: true });
 
-const timeline = computeTimeline(storyboard, REEL_FORMAT.fps);
+const timeline = computeTimeline(storyboard, FORMATS[storyboard.format].fps);
 
 if (mode === "still" || mode === "stills") {
   const entries = timeline.entries.filter((e) => !args.scene || e.scene.id === args.scene);

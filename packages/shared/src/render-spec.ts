@@ -9,6 +9,19 @@ export const REEL_FORMAT = {
   fps: 30,
 } as const;
 
+/** Output frame sizes. A storyboard picks one with its `format` field. */
+export const FORMATS = {
+  reel: { width: 1080, height: 1920, fps: 30 },
+  landscape: { width: 1920, height: 1080, fps: 30 },
+} as const;
+export type FormatName = keyof typeof FORMATS;
+
+/** Subtitle layout per format: landscape keeps lines longer and lower, clear of the edges. */
+export const CAPTION_DEFAULTS = {
+  reel: { enabled: true, maxChars: 26, maxWords: 4, anchorY: 0.71 },
+  landscape: { enabled: true, maxChars: 46, maxWords: 8, anchorY: 0.85 },
+} as const;
+
 export interface RenderProfile {
   /** Remotion `scale`: 0.5 renders 540x960 for fast reviews. */
   scale: number;
