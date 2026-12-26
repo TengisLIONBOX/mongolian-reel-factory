@@ -54,12 +54,25 @@ export function buildSfxCues(storyboard: Storyboard, timeline: Timeline): SfxCue
   const design = resolveAudioDesign(storyboard);
   if (!design?.sfx) return [];
   const cues: SfxCue[] = [];
+  const ticks: SfxName[] = ["tick-1", "tick-2", "tick-3", "tick-4"];
   // Rotate variants and vary gain slightly so repeats never sound identical.
   let n = 0;
   const vary = (base: number) => base * (0.88 + 0.24 * frac(Math.sin(++n * 12.9898) * 43758.5453));
-  const add = (frame: number, sound: SfxName, gain: number, reason: string) =>
+  const clicks = design.sfxPalette === "clicks";
+  const push = (frame: number, sound: SfxName, gain: number, reason: string) =>
     cues.push({ frame: Math.max(0, Math.round(frame)), sound, gain: vary(gain), reason });
-  const ticks: SfxName[] = ["tick-1", "tick-2", "tick-3", "tick-4"];
+  // The "clicks" palette keeps only ticks, pops and blips: tonal and airy
+  // sounds are swapped for a tap (accents) or dropped (whooshes, impacts).
+  const add = (frame: number, sound: SfxName, gain: number, reason: string) => {
+    if (!clicks || /^(tick|pop|blip)/.test(sound)) return push(frame, sound, gain, reason);
+    if (sound.startsWith("chime")) return push(frame, "pop-3", gain + 0.15, reason);
+    if (sound.startsWith("pulse")) return push(frame, "tick-4", gain, reason);
+    if (sound === "riser-1") {
+      // A run of light taps across the fill instead of a sweep.
+      for (let k = 0; k < 5; k++) push(frame + k * 4, ticks[Math.min(3, k >> 1)]!, 0.26 + 0.03 * k, reason);
+    }
+    // whoosh / impact: no click equivalent, left out.
+  };
   let whooshes = 0;
   let blips = 0;
 

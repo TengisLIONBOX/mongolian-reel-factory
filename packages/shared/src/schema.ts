@@ -287,10 +287,15 @@ export type Scene = z.infer<typeof SceneSchema>;
 export const AudioDesignSchema = z.object({
   /** Sound effects synchronized with the visuals. */
   sfx: z.boolean().default(true),
-  /** Music bed file in public/audio/music (without extension), or null for none. */
-  music: z.string().nullable().default("ambient-calm"),
+  /**
+   * clicks: only clicky/tappy sounds (ticks, pops, blips);
+   * full: adds whooshes, risers, soft impacts, chimes and pulses.
+   */
+  sfxPalette: z.enum(["clicks", "full"]).default("clicks"),
+  /** Music bed file in public/audio/music (without extension), e.g. "ambient-calm", or null for none. */
+  music: z.string().nullable().default(null),
   voiceVolume: z.number().min(0).max(2).default(1),
-  sfxVolume: z.number().min(0).max(2).default(0.38),
+  sfxVolume: z.number().min(0).max(2).default(0.5),
   musicVolume: z.number().min(0).max(2).default(0.14),
   /** Music level while the narrator speaks, as a fraction of musicVolume. */
   duckTo: z.number().min(0).max(1).default(0.5),
