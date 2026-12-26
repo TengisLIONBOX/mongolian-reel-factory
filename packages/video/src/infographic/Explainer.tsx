@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, useVideoConfig } from "remotion";
-import type { Explainer, ExplainerTerm, Scene } from "@reel/shared";
+import { explainerElementFrames, type Explainer, type ExplainerTerm, type Scene } from "@reel/shared";
 import { useAbsoluteFrame, useSceneTime } from "../lib/time";
 import { Camera } from "../camera/Camera";
 import { ease, lerp } from "../theme/easing";
@@ -18,12 +18,8 @@ export const ExplainerView: React.FC<{ scene: Scene }> = ({ scene }) => {
   const abs = useAbsoluteFrame();
   const sceneStartAbs = abs - frame;
   const spec = scene.explainer!;
-  const count = elementCount(spec);
-  const beats = Array.from({ length: count }, (_, i) => {
-    const ms = scene.beatsMs[i];
-    if (ms !== undefined) return (ms / 1000) * fps - sceneStartAbs;
-    return 6 + (i * duration * 0.6) / Math.max(1, count);
-  });
+  // Same clock as the sound design (see explainerElementFrames).
+  const beats = explainerElementFrames(scene, sceneStartAbs, duration, fps).map((f) => f - sceneStartAbs);
   return (
     <AbsoluteFill>
       <Backdrop frame={abs} />
@@ -43,17 +39,6 @@ export const ExplainerView: React.FC<{ scene: Scene }> = ({ scene }) => {
     </AbsoluteFill>
   );
 };
-
-function elementCount(spec: Explainer) {
-  switch (spec.kind) {
-    case "equation":
-      return spec.terms.length + spec.operators.length;
-    case "bars":
-      return spec.items.length;
-    default:
-      return 1;
-  }
-}
 
 const W = 1920;
 /** Column widths for equation terms and operators. */

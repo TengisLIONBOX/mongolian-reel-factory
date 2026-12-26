@@ -6,7 +6,8 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "studio": "remotion studio src/index.ts",
-    "render": "tsx scripts/render.ts"
+    "render": "tsx scripts/render.ts",
+    "make-audio": "tsx scripts/make-audio.ts"
   },
   "dependencies": {
     "@reel/shared": "*",

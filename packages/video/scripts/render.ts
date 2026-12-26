@@ -9,6 +9,8 @@
  *
  * Options: --out <path>  --scene <sceneId>  --concurrency <n>  --browser <chromium path>
  *          --clean (no debug overlay on previews/stills)
+ *          Sound design (overrides storyboard "audio"):
+ *          --no-sfx  --no-music  --music <name>  --voice-volume <x>  --sfx-volume <x>  --music-volume <x>
  */
 import { execFileSync } from "node:child_process";
 import { copyFile, mkdir, readdir, readFile, rm } from "node:fs/promises";
@@ -19,6 +21,8 @@ import { bundle } from "@remotion/bundler";
 import { renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 import {
   AUDIO_EXTENSIONS,
+  AudioDesignSchema,
+  resolveAudioDesign,
   CAPTION_DEFAULTS,
   FORMATS,
   COMPOSITION_ID,
@@ -44,6 +48,12 @@ const { values: args } = parseArgs({
     concurrency: { type: "string" },
     browser: { type: "string" },
     clean: { type: "boolean", default: false },
+    "no-sfx": { type: "boolean", default: false },
+    "no-music": { type: "boolean", default: false },
+    music: { type: "string" },
+    "voice-volume": { type: "string" },
+    "sfx-volume": { type: "string" },
+    "music-volume": { type: "string" },
   },
 });
 
@@ -53,6 +63,26 @@ if (!["preview", "final", "still", "stills"].includes(mode)) throw new Error(`Un
 const projectDir = path.resolve(repoRoot, args.project!);
 const projectId = path.basename(projectDir);
 const storyboard = StoryboardSchema.parse(JSON.parse(await readFile(path.join(projectDir, "storyboard.json"), "utf8")));
+// ---- Sound design overrides from the command line --------------------------
+{
+  const num = (v: string | undefined) => (v === undefined ? undefined : Number(v));
+  const overrides = {
+    ...(args["no-sfx"] ? { sfx: false } : {}),
+    ...(args["no-music"] ? { music: null } : args.music ? { music: args.music } : {}),
+    ...(num(args["voice-volume"]) !== undefined ? { voiceVolume: num(args["voice-volume"]) } : {}),
+    ...(num(args["sfx-volume"]) !== undefined ? { sfxVolume: num(args["sfx-volume"]) } : {}),
+    ...(num(args["music-volume"]) !== undefined ? { musicVolume: num(args["music-volume"]) } : {}),
+  };
+  if (Object.keys(overrides).length) {
+    storyboard.audio = AudioDesignSchema.parse({ ...(resolveAudioDesign(storyboard) ?? { sfx: false, music: null }), ...overrides });
+  }
+  const design = resolveAudioDesign(storyboard);
+  console.log(
+    design
+      ? `Sound design: sfx ${design.sfx ? `on (×${design.sfxVolume})` : "off"}, music ${design.music ? `${design.music} (×${design.musicVolume}, ducks to ${design.duckTo})` : "off"}, voice ×${design.voiceVolume}`
+      : "Sound design: off (voice-over only)",
+  );
+}
 const transcript = TranscriptSchema.parse(JSON.parse(await readFile(path.join(projectDir, "transcript.json"), "utf8")));
 
 // ---- Validate against the master timeline ---------------------------------

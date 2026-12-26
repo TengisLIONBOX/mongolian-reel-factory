@@ -279,6 +279,24 @@ export const SceneSchema = z.object({
 });
 export type Scene = z.infer<typeof SceneSchema>;
 
+/**
+ * Sound design: SFX tied to the animation plus an optional music bed, each
+ * with its own volume (linear gain; 1 = as generated). The voice-over is
+ * never altered beyond its own volume.
+ */
+export const AudioDesignSchema = z.object({
+  /** Sound effects synchronized with the visuals. */
+  sfx: z.boolean().default(true),
+  /** Music bed file in public/audio/music (without extension), or null for none. */
+  music: z.string().nullable().default("ambient-calm"),
+  voiceVolume: z.number().min(0).max(2).default(1),
+  sfxVolume: z.number().min(0).max(2).default(0.38),
+  musicVolume: z.number().min(0).max(2).default(0.14),
+  /** Music level while the narrator speaks, as a fraction of musicVolume. */
+  duckTo: z.number().min(0).max(1).default(0.5),
+});
+export type AudioDesign = z.infer<typeof AudioDesignSchema>;
+
 export const StoryboardSchema = z.object({
   version: z.literal(1),
   title: z.string(),
@@ -288,6 +306,8 @@ export const StoryboardSchema = z.object({
   style: z.enum(["mystic-gold", "minimal-noir", "infographic"]).default("mystic-gold"),
   /** reel: 1080×1920 vertical; landscape: 1920×1080 (YouTube, presentations). */
   format: z.enum(["reel", "landscape"]).default("reel"),
+  /** Sound design. Absent: on for the "infographic" style, off for the others. */
+  audio: AudioDesignSchema.optional(),
   characters: z.array(CharacterDefinitionSchema).default([]),
   scenes: z.array(SceneSchema).min(1),
 });

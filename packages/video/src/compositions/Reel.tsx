@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { computeTimeline, ReelPropsSchema, type ReelPropsInput, type TimelineEntry } from "@reel/shared";
+import { computeTimeline, resolveAudioDesign, ReelPropsSchema, type ReelPropsInput, type TimelineEntry } from "@reel/shared";
 import { CaptionTrack } from "../captions/CaptionTrack";
 import { FilmGrain, Vignette } from "../atmosphere/Finish";
 import { AbsoluteFrameContext, NarrationContext, SceneTimingContext } from "../lib/time";
@@ -12,6 +12,7 @@ import { TRANSITIONS } from "../transitions/transitions";
 import { loadFonts } from "../theme/fonts";
 import { palette } from "../theme/palette";
 import { DebugOverlay } from "./DebugOverlay";
+import { SoundDesign } from "../audio/SoundDesign";
 
 loadFonts();
 
@@ -27,13 +28,20 @@ export const Reel: React.FC<ReelPropsInput> = (raw) => {
   const timeline = useMemo(() => computeTimeline(props.storyboard, fps), [props.storyboard, fps]);
   const minimal = props.storyboard.style === "minimal-noir";
   const infographic = props.storyboard.style === "infographic";
+  const audioDesign = useMemo(() => resolveAudioDesign(props.storyboard), [props.storyboard]);
   const background = infographic ? info.bgEdge : minimal ? "#050505" : palette.ink;
 
   return (
     <AbsoluteFrameContext.Provider value={frame}>
       <NarrationContext.Provider value={props.transcript.words}>
         <AbsoluteFill style={{ backgroundColor: background }}>
-          {props.audioSrc && <Audio src={/^https?:\/\//.test(props.audioSrc) ? props.audioSrc : staticFile(props.audioSrc)} />}
+          {props.audioSrc && (
+            <Audio
+              src={/^https?:\/\//.test(props.audioSrc) ? props.audioSrc : staticFile(props.audioSrc)}
+              volume={audioDesign?.voiceVolume ?? 1}
+            />
+          )}
+          {audioDesign && <SoundDesign storyboard={props.storyboard} timeline={timeline} design={audioDesign} words={props.transcript.words} />}
 
           {timeline.entries.map((entry) => (
             <Sequence key={entry.scene.id} from={entry.mountFrom} durationInFrames={entry.mountDuration} name={entry.scene.id}>

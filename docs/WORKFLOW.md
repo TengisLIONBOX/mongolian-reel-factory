@@ -105,6 +105,36 @@ Elements enter on the scene's `beatsMs` — the times of the words that say them
 On-screen labels are taken from the script; narration is never added.
 Example: `projects/dono-1` and `packages/pipeline/scripts/storyboard-dono-1.ts`.
 
+### Sound design (SFX + music)
+
+The infographic style adds a sound-design layer under your voice-over. It turns
+on automatically for `"style": "infographic"`; other styles stay voice-only.
+
+- **SFX follow the picture.** Each effect is placed on the same beat that starts
+  its animation: pops when dots appear, rising ticks while they light up and
+  while numbers count, a blip for each × / =, a riser while a goal ring fills,
+  and a soft impact + chime when a value or goal lands. Whooshes play on scene
+  transitions. An element's sounds stop when the next element enters, so only
+  one event is heard at a time. Variants rotate and gains vary slightly, so
+  nothing repeats identically.
+- **Music** is a calm ambient loop with no vocals. It ducks to half volume while
+  you speak and fades in and out. Everything fades out at the end, so nothing is
+  cut off.
+- **Volumes** are set per storyboard and can be overridden per render:
+
+```json
+"audio": { "sfx": true, "music": "ambient-calm", "voiceVolume": 1, "sfxVolume": 0.38, "musicVolume": 0.14, "duckTo": 0.5 }
+```
+
+```
+npm run render:final -- --project projects/<id> --sfx-volume 0.3 --music-volume 0.1
+npm run render:final -- --project projects/<id> --no-music        # SFX only
+npm run render:final -- --project projects/<id> --no-sfx --no-music  # voice only
+```
+
+All audio files are generated from code (see `packages/video/public/audio/README.md`),
+so there are no licences, downloads or paid services.
+
 ## Rendering inside a Claude Code cloud session
 
 The same commands work in a cloud session (no GitHub Actions minutes needed):
