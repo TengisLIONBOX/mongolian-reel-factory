@@ -1,0 +1,93 @@
+{
+  "language": "mn",
+  "source": "script+silence",
+  "timing": "anchored",
+  "text": "Энийг үзэж буй хүн бүр ердөө 5 мянган төгрөг хандивласнаар энэ мөнгө бүрдэж чадна",
+  "words": [
+    {
+      "text": "Энийг",
+      "startMs": 0,
+      "endMs": 249,
+      "confidence": null
+    },
+    {
+      "text": "үзэж",
+      "startMs": 249,
+      "endMs": 497,
+      "confidence": null
+    },
+    {
+      "text": "буй",
+      "startMs": 497,
+      "endMs": 621,
+      "confidence": null
+    },
+    {
+      "text": "хүн",
+      "startMs": 621,
+      "endMs": 746,
+      "confidence": null
+    },
+    {
+      "text": "бүр",
+      "startMs": 746,
+      "endMs": 870,
+      "confidence": null
+    },
+    {
+      "text": "ердөө",
+      "startMs": 870,
+      "endMs": 1181,
+      "confidence": null
+    },
+    {
+      "text": "5",
+      "startMs": 1181,
+      "endMs": 1355,
+      "confidence": null
+    },
+    {
+      "text": "мянган",
+      "startMs": 1355,
+      "endMs": 1603,
+      "confidence": null
+    },
+    {
+      "text": "төгрөг",
+      "startMs": 1603,
+      "endMs": 1852,
+      "confidence": null
+    },
+    {
+      "text": "хандивласнаар",
+      "startMs": 1852,
+      "endMs": 2411,
+      "confidence": null
+    },
+    {
+      "text": "энэ",
+      "startMs": 2411,
+      "endMs": 2659,
+      "confidence": null
+    },
+    {
+      "text": "мөнгө",
+      "startMs": 2659,
+      "endMs": 2908,
+      "confidence": null
+    },
+    {
+      "text": "бүрдэж",
+      "startMs": 2908,
+      "endMs": 3156,
+      "confidence": null
+    },
+    {
+      "text": "чадна",
+      "startMs": 3156,
+      "endMs": 3405,
+      "confidence": null
+    }
+  ],
+  "durationMs": 3918
+}

@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "title": "Хандив",
+  "durationMs": 3918,
+  "style": "infographic",
+  "format": "landscape",
+  "characters": [],
+  "scenes": [
+    {
+      "id": "s01",
+      "startMs": 0,
+      "endMs": 3918,
+      "narration": "Энийг үзэж буй хүн бүр ердөө 5 мянган төгрөг хандивласнаар энэ мөнгө бүрдэж чадна",
+      "layout": "explainer",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "push-in",
+        "intensity": 0.08
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 600
+      },
+      "explainer": {
+        "kind": "equation",
+        "terms": [
+          {
+            "type": "dots",
+            "rows": 4,
+            "cols": 6,
+            "icon": "person",
+            "lit": 1,
+            "label": "Хүн бүр"
+          },
+          {
+            "type": "number",
+            "value": 5000,
+            "from": 0,
+            "prefix": "",
+            "suffix": "",
+            "label": "төгрөг"
+          },
+          {
+            "type": "goal",
+            "value": 1,
+            "label": "Энэ мөнгө"
+          }
+        ],
+        "operators": [
+          "×",
+          "="
+        ]
+      },
+      "beatsMs": [
+        100,
+        870,
+        1181,
+        2291,
+        2411
+      ],
+      "artDirection": "IDEA: small gifts from everyone add up. A grid of 24 people lights up on «Энийг үзэж буй хүн бүр»; «×» on «ердөө»; «5 000» counts up on «5 мянган төгрөг»; «=» after «хандивласнаар»; a goal ring fills on «энэ мөнгө» and completes with a check on «бүрдэж чадна».",
+      "status": "draft"
+    }
+  ]
+}

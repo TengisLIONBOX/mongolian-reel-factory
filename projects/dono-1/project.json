@@ -1,0 +1,11 @@
+{
+  "id": "dono-1",
+  "title": "Хандив",
+  "createdAt": "2026-12-26T17:43:45.413Z",
+  "updatedAt": "2026-12-26T17:43:59.161Z",
+  "audio": {
+    "path": "projects/dono-1/voiceover.mp3",
+    "durationMs": 3918
+  },
+  "renders": []
+}
