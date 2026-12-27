@@ -135,7 +135,7 @@ chimes; `"music": "ambient-calm"` adds the ambient bed.
 - **Volumes** are set per storyboard and can be overridden per render:
 
 ```json
-"audio": { "sfx": true, "sfxPalette": "clicks", "music": null, "voiceVolume": 1, "sfxVolume": 0.5, "musicVolume": 0.14, "duckTo": 0.5 }
+"audio": { "sfx": true, "sfxPalette": "clicks", "music": null, "voiceVolume": 1, "sfxVolume": 0.3, "musicVolume": 0.14, "duckTo": 0.5 }
 ```
 
 ```

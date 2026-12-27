@@ -295,7 +295,7 @@ export const AudioDesignSchema = z.object({
   /** Music bed file in public/audio/music (without extension), e.g. "ambient-calm", or null for none. */
   music: z.string().nullable().default(null),
   voiceVolume: z.number().min(0).max(2).default(1),
-  sfxVolume: z.number().min(0).max(2).default(0.5),
+  sfxVolume: z.number().min(0).max(2).default(0.3),
   musicVolume: z.number().min(0).max(2).default(0.14),
   /** Music level while the narrator speaks, as a fraction of musicVolume. */
   duckTo: z.number().min(0).max(1).default(0.5),
