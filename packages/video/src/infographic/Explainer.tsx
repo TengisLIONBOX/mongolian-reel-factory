@@ -40,15 +40,32 @@ export const ExplainerView: React.FC<{ scene: Scene }> = ({ scene }) => {
   );
 };
 
-const W = 1920;
+/**
+ * Frame-aware layout: 16:9 lays equations out left→right; 9:16 stacks them
+ * top→bottom in a narrower column. Content stays above the subtitles.
+ */
+function useLayout() {
+  const { width, height } = useVideoConfig();
+  const vertical = height > width;
+  return {
+    vertical,
+    width,
+    /** Vertical centre of the content zone (16:9 subtitles ≈ 0.85 H, 9:16 ≈ 0.71 H). */
+    cy: vertical ? 710 : 470,
+    /** Side margin for text blocks. */
+    side: vertical ? 90 : 200,
+  };
+}
 /** Column widths for equation terms and operators. */
 const TERM_W = 440;
 const OP_W = 110;
-/** Vertical centre of the content zone (subtitles sit near 0.85 H). */
-const CY = 470;
+/** Stacked heights (9:16): a term column (body + label) and an operator row. */
+const TERM_H = 330;
+const OP_H = 90;
 
 /** Navy gradient, a faint drifting dot grid and a slow cyan glow. */
 const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
+  const { width, cy } = useLayout();
   const drift = (frame * 0.15) % 48;
   return (
     <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 70% at 50% 44%, ${info.bgCenter} 0%, ${info.navy} 45%, ${info.bgEdge} 100%)` }}>
@@ -64,8 +81,8 @@ const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
       <div
         style={{
           position: "absolute",
-          left: W / 2 - 520 + Math.sin(frame / 90) * 60,
-          top: CY - 300,
+          left: width / 2 - 520 + Math.sin(frame / 90) * 60,
+          top: cy - 300,
           width: 1040,
           height: 600,
           borderRadius: "50%",
@@ -77,7 +94,7 @@ const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
 };
 
 const Centered: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div style={{ position: "absolute", left: 0, right: 0, top: CY, transform: "translateY(-50%)", display: "flex", justifyContent: "center", alignItems: "center" }}>
+  <div style={{ position: "absolute", left: 0, right: 0, top: useLayout().cy, transform: "translateY(-50%)", display: "flex", justifyContent: "center", alignItems: "center" }}>
     {children}
   </div>
 );
@@ -96,6 +113,7 @@ const Kicker: React.FC<{ text: string; frame: number }> = ({ text, frame }) => {
 const enter = (frame: number, at: number, len = 14) => lerp(frame, [at, at + len], [0, 1], ease.out);
 
 const Equation: React.FC<{ spec: Extract<Explainer, { kind: "equation" }>; frame: number; beats: number[] }> = ({ spec, frame, beats }) => {
+  const { vertical, cy } = useLayout();
   const items: React.ReactNode[] = [];
   spec.terms.forEach((term, i) => {
     items.push(<Term key={`t${i}`} term={term} frame={frame} at={beats[i * 2]!} />);
@@ -115,7 +133,9 @@ const Equation: React.FC<{ spec: Extract<Explainer, { kind: "equation" }>; frame
             transform: `scale(${0.6 + 0.4 * t})`,
             width: OP_W,
             textAlign: "center",
-            marginTop: -40,
+            marginTop: vertical ? 0 : -40,
+            height: vertical ? OP_H : undefined,
+            lineHeight: vertical ? `${OP_H}px` : undefined,
           }}
         >
           {op}
@@ -123,18 +143,24 @@ const Equation: React.FC<{ spec: Extract<Explainer, { kind: "equation" }>; frame
       );
     }
   });
-  // Keep what is visible centred: slide the row as each element enters.
-  const GAP = 28;
-  const widths = items.map((_, i) => (i % 2 === 0 ? TERM_W : OP_W));
-  const shift = widths.reduce((acc, w, i) => acc + ((w + GAP) * (1 - lerp(frame, [beats[i]!, beats[i]! + 20], [0, 1], ease.inOut))) / 2, 0);
+  // Keep what is visible centred: slide the row (or column) as each element enters.
+  const GAP = vertical ? 6 : 28;
+  const sizes = items.map((_, i) => (i % 2 === 0 ? (vertical ? TERM_H : TERM_W) : vertical ? OP_H : OP_W));
+  const shift = sizes.reduce((acc, w, i) => acc + ((w + GAP) * (1 - lerp(frame, [beats[i]!, beats[i]! + 20], [0, 1], ease.inOut))) / 2, 0);
+  // A stacked column of three terms is taller than the content zone: scale it to fit.
+  const total = sizes.reduce((a, b) => a + b, 0) + GAP * (sizes.length - 1);
+  const fit = vertical ? Math.min(1, 1100 / total) : 1;
   return (
     <div
       style={{
         position: "absolute",
         left: 0,
         right: 0,
-        top: CY,
-        transform: `translateY(-50%) translateX(${shift}px)`,
+        top: cy,
+        transform: vertical
+          ? `translateY(-50%) scale(${fit}) translateY(${shift}px)`
+          : `translateY(-50%) translateX(${shift}px)`,
+        flexDirection: vertical ? "column" : "row",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
@@ -168,6 +194,7 @@ const Label: React.FC<{ text?: string; t: number }> = ({ text, t }) =>
 
 /** One term, sized to a ~440 px column. */
 const Term: React.FC<{ term: ExplainerTerm; frame: number; at: number; scale?: number }> = ({ term, frame, at, scale = 1 }) => {
+  const { vertical } = useLayout();
   const t = enter(frame, at, 16);
   const labelT = enter(frame, at + 10, 14);
   let body: React.ReactNode = null;
@@ -187,7 +214,7 @@ const Term: React.FC<{ term: ExplainerTerm; frame: number; at: number; scale?: n
         transform: `translateY(${(1 - t) * 24}px) scale(${scale})`,
       }}
     >
-      <div style={{ height: 320, display: "flex", alignItems: "center", justifyContent: "center" }}>{body}</div>
+      <div style={{ height: vertical ? 260 : 320, display: "flex", alignItems: "center", justifyContent: "center" }}>{body}</div>
       <Label text={term.label} t={labelT} />
     </div>
   );
@@ -278,10 +305,11 @@ const Goal: React.FC<{ term: Extract<ExplainerTerm, { type: "goal" }>; frame: nu
 };
 
 const Headline: React.FC<{ spec: Extract<Explainer, { kind: "headline" }>; frame: number; at: number }> = ({ spec, frame, at }) => {
+  const layout = useLayout();
   const words = spec.text.split(/\s+/);
   const isHi = (w: string) => spec.highlight.some((h) => w.replace(/[^\p{L}\p{N}]/gu, "").toLowerCase() === h.toLowerCase());
   return (
-    <div style={{ position: "absolute", left: 200, right: 200, top: CY, transform: "translateY(-50%)", display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: 30, rowGap: 8 }}>
+    <div style={{ position: "absolute", left: layout.side, right: layout.side, top: layout.cy, transform: "translateY(-50%)", display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: 30, rowGap: 8 }}>
       {words.map((w, i) => {
         const t = enter(frame, at + i * 3, 16);
         const hi = isHi(w);
@@ -291,7 +319,7 @@ const Headline: React.FC<{ spec: Extract<Explainer, { kind: "headline" }>; frame
             style={{
               fontFamily: fonts.body,
               fontWeight: 800,
-              fontSize: 104,
+              fontSize: layout.vertical ? 92 : 104,
               lineHeight: 1.1,
               color: hi ? info.cyan : info.white,
               textShadow: hi ? info.glow(1) : "none",
@@ -309,16 +337,17 @@ const Headline: React.FC<{ spec: Extract<Explainer, { kind: "headline" }>; frame
 };
 
 const Bars: React.FC<{ spec: Extract<Explainer, { kind: "bars" }>; frame: number; beats: number[] }> = ({ spec, frame, beats }) => {
+  const layout = useLayout();
   const max = Math.max(...spec.items.map((x) => x.value), 1);
   return (
-    <div style={{ position: "absolute", left: 360, right: 360, top: CY, transform: "translateY(-50%)", display: "flex", flexDirection: "column", gap: 34 }}>
+    <div style={{ position: "absolute", left: layout.vertical ? 70 : 360, right: layout.vertical ? 70 : 360, top: layout.cy, transform: "translateY(-50%)", display: "flex", flexDirection: "column", gap: 34 }}>
       {spec.items.map((item, i) => {
         const at = beats[i]!;
         const t = enter(frame, at);
         const grow = lerp(frame, [at, at + 30], [0, 1], ease.inOut);
         return (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 28, opacity: t }}>
-            <div style={{ width: 300, textAlign: "right", fontFamily: fonts.body, fontWeight: 700, fontSize: 34, color: info.white }}>{item.label}</div>
+            <div style={{ width: layout.vertical ? 220 : 300, textAlign: "right", fontFamily: fonts.body, fontWeight: 700, fontSize: 34, color: info.white }}>{item.label}</div>
             <div style={{ flex: 1, height: 44, background: info.cyanSoft, borderRadius: 22, overflow: "hidden" }}>
               <div style={{ width: `${(item.value / max) * 100 * grow}%`, height: "100%", background: `linear-gradient(90deg, ${info.turquoise}, ${info.cyan})`, borderRadius: 22, boxShadow: info.glow(0.6) }} />
             </div>

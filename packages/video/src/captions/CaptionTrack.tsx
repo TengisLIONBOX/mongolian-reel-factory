@@ -50,7 +50,7 @@ export const CaptionTrack: React.FC<{ transcript: Transcript; style: CaptionStyl
           rowGap: 6,
           fontFamily: fonts.body,
           fontWeight: variant === "minimal" ? 600 : variant === "cyan" ? 700 : 800,
-          fontSize: variant === "minimal" ? 58 : variant === "cyan" ? 48 : 66,
+          fontSize: variant === "minimal" ? 58 : variant === "cyan" ? (height > width ? 60 : 48) : 66,
           columnGap: variant === "cyan" ? 16 : 24,
           lineHeight: 1.15,
           textAlign: "center",

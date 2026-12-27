@@ -9,6 +9,7 @@
  *
  * Options: --out <path>  --scene <sceneId>  --concurrency <n>  --browser <chromium path>
  *          --clean (no debug overlay on previews/stills)
+ *          --format reel|landscape  (render the project as 9:16 or 16:9, overriding the storyboard)
  *          Sound design (overrides storyboard "audio"):
  *          --no-sfx  --no-music  --music <name>  --voice-volume <x>  --sfx-volume <x>  --music-volume <x>
  */
@@ -48,6 +49,7 @@ const { values: args } = parseArgs({
     concurrency: { type: "string" },
     browser: { type: "string" },
     clean: { type: "boolean", default: false },
+    format: { type: "string" },
     "no-sfx": { type: "boolean", default: false },
     "no-music": { type: "boolean", default: false },
     music: { type: "string" },
@@ -63,6 +65,14 @@ if (!["preview", "final", "still", "stills"].includes(mode)) throw new Error(`Un
 const projectDir = path.resolve(repoRoot, args.project!);
 const projectId = path.basename(projectDir);
 const storyboard = StoryboardSchema.parse(JSON.parse(await readFile(path.join(projectDir, "storyboard.json"), "utf8")));
+// ---- Format override: same project, other aspect ratio ---------------------
+let formatSuffix = "";
+if (args.format) {
+  if (args.format !== "reel" && args.format !== "landscape") throw new Error("--format must be reel or landscape");
+  if (args.format !== storyboard.format) formatSuffix = args.format === "reel" ? "-9x16" : "-16x9";
+  storyboard.format = args.format;
+}
+
 // ---- Sound design overrides from the command line --------------------------
 {
   const num = (v: string | undefined) => (v === undefined ? undefined : Number(v));
@@ -136,7 +146,7 @@ if (mode === "still" || mode === "stills") {
   const outputs: string[] = [];
   for (const e of entries) {
     const frame = Math.round((e.startFrame + e.endFrame) / 2);
-    const output = path.join(outDir, `still-${e.scene.id}.jpg`);
+    const output = path.join(outDir, `still${formatSuffix}-${e.scene.id}.jpg`);
     await renderStill({ serveUrl, composition, inputProps, frame, output, imageFormat: "jpeg", jpegQuality: 88, scale: 0.5, browserExecutable });
     outputs.push(output);
     console.log(`Still ${e.scene.id} @ frame ${frame} → ${path.relative(repoRoot, output)}`);
@@ -149,7 +159,7 @@ if (mode === "still" || mode === "stills") {
     if (!e) throw new Error(`No scene ${args.scene}`);
     frameRange = [Math.max(0, e.mountFrom), Math.min(timeline.durationInFrames - 1, e.mountFrom + e.mountDuration - 1)];
   }
-  const outputLocation = args.out ? path.resolve(repoRoot, args.out) : path.join(outDir, `${projectId}-${mode}${args.scene ? `-${args.scene}` : ""}.mp4`);
+  const outputLocation = args.out ? path.resolve(repoRoot, args.out) : path.join(outDir, `${projectId}-${mode}${formatSuffix}${args.scene ? `-${args.scene}` : ""}.mp4`);
   const started = Date.now();
   let lastLogged = -10;
   await renderMedia({

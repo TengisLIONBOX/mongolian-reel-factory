@@ -105,6 +105,15 @@ Elements enter on the scene's `beatsMs` — the times of the words that say them
 On-screen labels are taken from the script; narration is never added.
 Example: `projects/dono-1` and `packages/pipeline/scripts/storyboard-dono-1.ts`.
 
+### Same video in 9:16
+
+Any 16:9 explainer can also be rendered vertically (1080×1920) from the same
+project. Equations stack top to bottom and subtitles grow to fit the tall frame:
+
+```
+npm run render:final -- --project projects/<id> --format reel   # → out/<id>/<id>-final-9x16.mp4
+```
+
 ### Sound design (SFX + music)
 
 The infographic style adds a sound-design layer under your voice-over. It turns
