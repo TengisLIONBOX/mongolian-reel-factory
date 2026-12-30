@@ -228,6 +228,67 @@ function pulse(f: number) {
 }
 
 // ---------------------------------------------------------------------------
+// Foley: small real-world sounds for illustrated actions.
+// ---------------------------------------------------------------------------
+
+/** Soft footstep: a low heel thump plus a short, dull scuff. */
+function footstep(f0: number, scuffHz: number, seed: number) {
+  const x = buf(0.22);
+  const rnd = makeNoise(seed);
+  const scuff = lowpass(Float32Array.from(x, () => rnd()), scuffHz);
+  let ph = 0;
+  for (let i = 0; i < x.length; i++) {
+    const t = i / SR;
+    const f = 55 + (f0 - 55) * Math.exp(-t / 0.02);
+    ph += (TAU * f) / SR;
+    const scuffEnv = env(Math.max(0, t - 0.012), 0.004, 0.035);
+    x[i] = Math.sin(ph) * env(t, 0.003, 0.045) * 0.9 + scuff[i]! * scuffEnv * 1.4;
+  }
+  return normalize(tailFade(x, 0.04), -10);
+}
+
+/** Shower water: steady soft hiss, a low body and scattered droplets. */
+function shower(sec: number, seed: number) {
+  const x = buf(sec);
+  const rnd = makeNoise(seed);
+  const white = Float32Array.from(x, () => rnd());
+  const hiss = bandpass(white, (i) => 3200 + 600 * Math.sin((TAU * i) / SR / 1.7), 0.8);
+  const body = lowpass(Float32Array.from(x, () => rnd()), 350);
+  for (let i = 0; i < x.length; i++) x[i] = hiss[i]! * 0.7 + body[i]! * 1.2;
+  // Droplets: tiny pitched pings at random moments.
+  const drops = makeNoise(seed + 7);
+  for (let k = 0; k < sec * 40; k++) {
+    const at = Math.floor(((drops() + 1) / 2) * (x.length - 2000));
+    const f = 1800 + ((drops() + 1) / 2) * 2600;
+    const a = 0.08 + ((drops() + 1) / 2) * 0.12;
+    for (let j = 0; j < 1500; j++) {
+      const t = j / SR;
+      x[at + j]! += a * Math.sin(TAU * f * t) * env(t, 0.0005, 0.006);
+    }
+  }
+  // Gentle fade at both ends; cues add their own fades on top.
+  const n = Math.round(0.15 * SR);
+  for (let i = 0; i < n; i++) {
+    x[i]! *= i / n;
+    x[x.length - 1 - i]! *= i / n;
+  }
+  return normalize(lowpass(x, 7000), -12);
+}
+
+/** Keyboard tap: a short plastic click with a soft low "thock". */
+function keytap(clickHz: number, seed: number) {
+  const x = buf(0.08);
+  const rnd = makeNoise(seed);
+  const n = Float32Array.from(x, () => rnd());
+  const click = bandpass(n, () => clickHz, 1.5);
+  for (let i = 0; i < x.length; i++) {
+    const t = i / SR;
+    x[i] = click[i]! * env(t, 0.0005, 0.006) * 2 + Math.sin(TAU * 180 * t) * env(t, 0.001, 0.012) * 0.5;
+  }
+  return normalize(tailFade(x), -11);
+}
+
+// ---------------------------------------------------------------------------
 // Ambient music bed: seamless loop, calm and slightly futuristic.
 // ---------------------------------------------------------------------------
 
@@ -310,6 +371,14 @@ const sfx: Record<string, Float32Array> = {
   "chime-2": chime(988),
   "pulse-1": pulse(520),
   "pulse-2": pulse(660),
+  "step-1": footstep(95, 900, 41),
+  "step-2": footstep(85, 1100, 42),
+  "step-3": footstep(100, 800, 43),
+  "step-4": footstep(90, 1000, 44),
+  "shower-1": shower(4, 51),
+  "key-1": keytap(2600, 61),
+  "key-2": keytap(3100, 62),
+  "key-3": keytap(2300, 63),
 };
 
 await rm(path.join(outRoot, "sfx"), { recursive: true, force: true });

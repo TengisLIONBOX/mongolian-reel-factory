@@ -94,6 +94,8 @@ const storyboard = StoryboardSchema.parse({
   title: "Санаа хаанаас ирдэг вэ",
   durationMs: transcript.durationMs,
   style: "minimal-noir",
+  // Quiet foley only (typing, shower, footsteps, soft taps on ideas); no music.
+  audio: { sfx: true, music: null },
   characters: [],
   scenes,
 });

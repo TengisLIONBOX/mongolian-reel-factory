@@ -14,7 +14,10 @@ export type SfxName =
   | "riser-1"
   | "impact-1" | "impact-2"
   | "chime-1" | "chime-2"
-  | "pulse-1" | "pulse-2";
+  | "pulse-1" | "pulse-2"
+  | "step-1" | "step-2" | "step-3" | "step-4"
+  | "shower-1"
+  | "key-1" | "key-2" | "key-3";
 
 export interface SfxCue {
   /** Absolute frame where the sound starts. */
@@ -24,6 +27,8 @@ export interface SfxCue {
   gain: number;
   /** What the sound accompanies (for review/debugging). */
   reason: string;
+  /** For long sounds (water): play this many frames, fading in and out. Default: the whole file, up to 2 s. */
+  lengthFrames?: number;
 }
 
 /** Effective sound design for a storyboard (style-dependent default). */
@@ -80,6 +85,54 @@ export function buildSfxCues(storyboard: Storyboard, timeline: Timeline): SfxCue
     const scene = entry.scene;
     const t = entry.transitionIn;
     if (t && t.frames >= 8) add(t.startFrame, whooshes++ % 2 ? "whoosh-2" : "whoosh-1", 0.55, `transition into ${scene.id}`);
+    if (scene.layout === "motif") {
+      // Foley: quiet real-world sounds for what a figure does on screen. Not
+      // clicks, so the palette does not filter them; same clock as MotifView.
+      const fps = timeline.fps;
+      const F0 = entry.startFrame;
+      const len = entry.endFrame - entry.startFrame;
+      const beat = (i: number, fallback: number) => (scene.beatsMs[i] !== undefined ? (scene.beatsMs[i]! / 1000) * fps - F0 : fallback);
+      const foley = (f: number, sound: SfxName, gain: number, reason: string, lengthFrames?: number) => {
+        cues.push({ frame: Math.max(0, Math.round(F0 + f)), sound, gain: vary(gain), reason, lengthFrames });
+      };
+      switch (scene.motif) {
+        case "desk": {
+          // Typing while the monitor lines flicker, stopping on the second beat («биш»).
+          const stop = beat(1, len * 0.85);
+          const keys: SfxName[] = ["key-1", "key-2", "key-3"];
+          let k = 0;
+          for (let f = 24; f < stop - 2; f += 4 + Math.round(4 * frac(Math.sin(f * 78.233) * 43758.5453))) {
+            foley(f, keys[k++ % 3]!, 0.9, `${scene.id} typing`);
+          }
+          break;
+        }
+        case "shower": {
+          // Water starts with the streaks (MotifView fades them in from beat-10) and runs to the cut.
+          const from = beat(0, len * 0.3) - 10;
+          foley(from, "shower-1", 0.4, `${scene.id} shower water`, Math.round(len - from + 6));
+          break;
+        }
+        case "walk": {
+          // Heel strikes: the leg swing is 0.5·sin(0.16·frame); a foot lands at each extreme.
+          const steps: SfxName[] = ["step-1", "step-2", "step-3", "step-4"];
+          for (let i = 0; ; i++) {
+            const f = (Math.PI / 2 + i * Math.PI) / 0.16;
+            if (f > len) break;
+            foley(f, steps[i % 4]!, 0.5, `${scene.id} footstep`);
+          }
+          foley(beat(1, len * 0.55) - 2, "pop-3", 0.35, `${scene.id} idea lights up`);
+          break;
+        }
+        case "ideas": {
+          // A soft tap as each point of light ignites (same schedule as the motif).
+          const bNew = beat(0, len * 0.2);
+          const bIdeas = beat(1, len * 0.4);
+          for (let i = 0; i < 7; i++) foley(bNew + i * 4 + (i > 2 ? bIdeas - bNew : 0), ticks[i % 4]!, 0.3, `${scene.id} idea ${i + 1}`);
+          break;
+        }
+      }
+      continue;
+    }
     if (scene.layout !== "explainer" || !scene.explainer) continue;
     const spec = scene.explainer;
     const frames = explainerElementFrames(scene, entry.startFrame, entry.endFrame - entry.startFrame, timeline.fps);

@@ -4,6 +4,15 @@
   "durationMs": 22700,
   "style": "minimal-noir",
   "format": "reel",
+  "audio": {
+    "sfx": true,
+    "sfxPalette": "clicks",
+    "music": null,
+    "voiceVolume": 1,
+    "sfxVolume": 0.3,
+    "musicVolume": 0.14,
+    "duckTo": 0.5
+  },
   "characters": [],
   "scenes": [
     {
