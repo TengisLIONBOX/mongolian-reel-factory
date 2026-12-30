@@ -89,7 +89,29 @@ function detectSpeech(file: string, durationMs: number) {
   if (!Number.isFinite(noise) || !Number.isFinite(minPause)) throw new Error("--noise and --min-pause must be numbers");
   const res = spawnSync("ffmpeg", ["-hide_banner", "-i", file, "-af", `silencedetect=noise=${noise}dB:d=${minPause}`, "-f", "null", "-"], { encoding: "utf8" });
   if (res.status !== 0) throw new Error(`ffmpeg failed: ${res.stderr.slice(-400)}`);
-  return speechFromSilencedetect(res.stderr, durationMs);
+  const speech = speechFromSilencedetect(res.stderr, durationMs);
+  // Measure the hiss at each speech edge (fricatives such as ш ж с ч), so the
+  // aligner can tell which side of a pause a word like «биш» belongs to.
+  const pcm = spawnSync("ffmpeg", ["-v", "error", "-i", file, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], { maxBuffer: 1 << 30 });
+  if (pcm.status === 0 && pcm.stdout?.length) {
+    const x = new Int16Array(pcm.stdout.buffer, pcm.stdout.byteOffset, Math.floor(pcm.stdout.length / 2));
+    const hiss = (fromMs: number, toMs: number) => {
+      const a = Math.max(1, Math.round((fromMs / 1000) * 16000));
+      const b = Math.min(x.length, Math.round((toMs / 1000) * 16000));
+      let e = 0;
+      let d = 0;
+      for (let i = a; i < b; i++) {
+        e += x[i]! * x[i]!;
+        d += (x[i]! - x[i - 1]!) ** 2;
+      }
+      return e > 0 ? d / e / 4 : 0;
+    };
+    for (const seg of speech) {
+      seg.hissStart = hiss(seg.startMs, seg.startMs + 60);
+      seg.hissEnd = hiss(seg.endMs - 60, seg.endMs);
+    }
+  }
+  return speech;
 }
 
 async function touch(update: Partial<ReturnType<typeof ProjectSchema.parse>>) {

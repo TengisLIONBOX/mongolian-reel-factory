@@ -31,6 +31,13 @@ export const MotifView: React.FC<{ scene: Scene }> = ({ scene }) => {
     "beta-rush": BetaRush,
     overload: Overload,
     healing: Healing,
+    desk: Desk,
+    shower: Shower,
+    walk: Walk,
+    flow: Flow,
+    "alpha-theta": AlphaTheta,
+    anywhere: Anywhere,
+    ideas: Ideas,
   };
   const Component = map[scene.motif ?? "breath"];
   return (
@@ -662,6 +669,328 @@ const Healing: React.FC<MotifProps> = ({ frame, duration, beats }) => {
               <ellipse key={k} cx={b.x} cy={b.y + 40} rx={200 + p * 340} ry={170 + p * 300} fill="none" stroke={noir.white} strokeWidth={1.4} opacity={(1 - p) * 0.22 * light} />
             );
           })}
+        </g>
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+// ─────────────────────────────────────────────────────────────────────────
+// Theta 3 motifs
+// ─────────────────────────────────────────────────────────────────────────
+
+/** Idea bulb: glass outline + base; `light` 0..1 fills it and adds rays. */
+const Bulb: React.FC<{ x: number; y: number; frame: number; light: number; flicker?: boolean; drawStart?: number }> = ({
+  x,
+  y,
+  frame,
+  light,
+  flicker = false,
+  drawStart = 0,
+}) => {
+  const f = flicker ? 0.75 + 0.25 * Math.sin(frame * 0.9) * Math.sin(frame * 0.37) : 1;
+  const l = light * f;
+  return (
+    <g>
+      {l > 0.01 && (
+        <circle cx={x} cy={y} r={60 + 70 * l} fill={`rgba(242,240,235,${0.05 + 0.2 * l})`} style={{ filter: "blur(18px)" }} />
+      )}
+      <path
+        d={`M ${x - 20} ${y + 46} C ${x - 22} ${y + 26} ${x - 48} ${y + 12} ${x - 48} ${y - 16} C ${x - 48} ${y - 46} ${x - 26} ${y - 66} ${x} ${y - 66} C ${x + 26} ${y - 66} ${x + 48} ${y - 46} ${x + 48} ${y - 16} C ${x + 48} ${y + 12} ${x + 22} ${y + 26} ${x + 20} ${y + 46} Z`}
+        fill={`rgba(242,240,235,${0.06 + 0.5 * l})`}
+        stroke={noir.line}
+        strokeWidth={noir.stroke}
+        {...draw(frame, drawStart, 24)}
+      />
+      <path d={`M ${x - 16} ${y + 56} L ${x + 16} ${y + 56} M ${x - 12} ${y + 66} L ${x + 12} ${y + 66}`} stroke={noir.line} strokeWidth={noir.stroke} strokeLinecap="round" opacity={lerp(frame, [drawStart + 10, drawStart + 24], [0, 1])} />
+      {/* rays */}
+      {[0, 1, 2, 3, 4, 5, 6].map((k) => {
+        const a = -Math.PI / 2 + (k - 3) * 0.42;
+        const r0 = 80;
+        const r1 = 80 + 40 * l;
+        return (
+          <line
+            key={k}
+            x1={x + Math.cos(a) * r0}
+            y1={y - 16 + Math.sin(a) * r0}
+            x2={x + Math.cos(a) * r1}
+            y2={y - 16 + Math.sin(a) * r1}
+            stroke={noir.white}
+            strokeWidth={3}
+            strokeLinecap="round"
+            opacity={l > 0.5 ? (l - 0.5) * 2 : 0}
+          />
+        );
+      })}
+    </g>
+  );
+};
+
+/** Small head profile placement used by the figure scenes. */
+const SMALL: HeadPos = { ox: W / 2 - 232 * 0.9, oy: 720, s: 0.9 };
+
+const Desk: React.FC<MotifProps> = ({ frame, duration, beats }) => {
+  const [bIdea = duration * 0.5, bNot = duration * 0.85] = beats;
+  const h: HeadPos = { ox: 250, oy: 640, s: 0.95 };
+  const appear = lerp(frame, [bIdea - 6, bIdea + 10], [0, 1]);
+  // The idea flickers weakly at the desk, then goes out on «биш».
+  const light = appear * 0.35 * (1 - lerp(frame, [bNot, bNot + 12], [0, 1]));
+  // Restless lines on the screen: busy work.
+  const scanY = (k: number) => 830 + k * 34;
+  return (
+    <AbsoluteFill>
+      <Svg style={{ filter: noir.bloom }}>
+        <HeadOutline h={h} frame={frame} start={0} />
+        {/* monitor in front of the face */}
+        <rect x={720} y={760} width={250} height={180} rx={10} fill="none" stroke={noir.line} strokeWidth={noir.stroke} {...draw(frame, 6, 30)} />
+        <line x1={845} x2={845} y1={940} y2={1000} stroke={noir.line} strokeWidth={noir.stroke} opacity={lerp(frame, [20, 34], [0, 1])} />
+        {[0, 1, 2, 3].map((k) => (
+          <line
+            key={k}
+            x1={745}
+            x2={745 + 200 * (0.4 + 0.6 * Math.abs(Math.sin(frame * 0.21 + k * 1.7)))}
+            y1={scanY(k)}
+            y2={scanY(k)}
+            stroke={noir.dim}
+            strokeWidth={6}
+            strokeLinecap="round"
+            opacity={lerp(frame, [24, 36], [0, 1])}
+          />
+        ))}
+        {/* desk */}
+        <line x1={120} x2={1000} y1={1010} y2={1010} stroke={noir.line} strokeWidth={noir.stroke} {...draw(frame, 0, 30)} />
+        <Bulb x={h.ox + 225 * h.s} y={h.oy - 120} frame={frame} light={light} flicker drawStart={bIdea - 6} />
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+const Shower: React.FC<MotifProps> = ({ frame, duration, beats }) => {
+  const [bWater = duration * 0.3] = beats;
+  const water = lerp(frame, [bWater - 10, bWater + 6], [0, 1]);
+  const glow = lerp(frame, [bWater, duration], [0.1, 0.55]);
+  const h: HeadPos = { ...SMALL, ox: SMALL.ox - 40 };
+  const headX = h.ox + 215 * h.s;
+  // Nozzle above and slightly in front of the head; water fans down over it.
+  const nx = headX + 70;
+  const ny = 420;
+  return (
+    <AbsoluteFill>
+      <Svg style={{ filter: noir.bloom }}>
+        <path d={`M 1000 250 L ${nx + 140} 250 C ${nx + 90} 250 ${nx + 60} 290 ${nx + 60} ${ny - 20}`} fill="none" stroke={noir.line} strokeWidth={noir.stroke} strokeLinecap="round" {...draw(frame + 10, 0, 20)} />
+        <path d={`M ${nx - 30} ${ny - 10} L ${nx + 130} ${ny - 10} C ${nx + 110} ${ny + 18} ${nx - 10} ${ny + 18} ${nx - 30} ${ny - 10} Z`} fill="none" stroke={noir.line} strokeWidth={noir.stroke} {...draw(frame + 10, 0, 20)} />
+        {Array.from({ length: 16 }, (_, i) => {
+          const u = (i + 0.5) / 16;
+          const x0 = nx - 20 + 140 * u;
+          const spread = (u - 0.5) * 2;
+          const len = 60;
+          const travel = (frame * 24 + rand(i + 5) * 760) % 760;
+          const y = ny + 20 + travel;
+          const x = x0 + spread * travel * 0.38;
+          return (
+            <line key={i} x1={x} y1={y} x2={x + spread * len * 0.38} y2={y + len} stroke={noir.white} strokeWidth={2.2} strokeLinecap="round" opacity={0.45 * water} />
+          );
+        })}
+        <HeadOutline h={h} frame={frame + 20} />
+        <Bulb x={headX - 130} y={h.oy - 60} frame={frame} light={glow} drawStart={-20} />
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+const Walk: React.FC<MotifProps> = ({ frame, duration, beats }) => {
+  const [, bIdea = duration * 0.55] = beats;
+  const cx = W / 2;
+  const ground = 1150;
+  const step = frame * 0.16;
+  const swing = Math.sin(step) * 0.5;
+  const bob = Math.abs(Math.cos(step)) * 6;
+  const hipY = ground - 230 - bob;
+  const shoulderY = hipY - 210;
+  const headY = shoulderY - 70;
+  const limb = (x: number, y: number, angle: number, len: number, bend: number) => {
+    const kx = x + Math.sin(angle) * len;
+    const ky = y + Math.cos(angle) * len;
+    const fx = kx + Math.sin(angle + bend) * len;
+    const fy = ky + Math.cos(angle + bend) * len;
+    return `M ${x} ${y} L ${kx} ${ky} L ${fx} ${fy}`;
+  };
+  const light = lerp(frame, [bIdea - 4, bIdea + 14], [0.55, 1], ease.out);
+  const intro = lerp(frame, [0, 20], [0, 1]);
+  return (
+    <AbsoluteFill>
+      <Svg style={{ filter: noir.bloom }}>
+        {/* ground: a horizon with dashes sliding past */}
+        <line x1={80} x2={1000} y1={ground} y2={ground} stroke={noir.line} strokeWidth={2} opacity={intro} />
+        {Array.from({ length: 8 }, (_, i) => {
+          const x = 1000 - ((frame * 9 + i * 130) % 1040);
+          return <line key={i} x1={x} x2={x + 40} y1={ground + 30} y2={ground + 30} stroke={noir.faint} strokeWidth={3} strokeLinecap="round" />;
+        })}
+        <g fill="none" stroke={noir.line} strokeWidth={noir.stroke} strokeLinecap="round" strokeLinejoin="round" opacity={intro}>
+          <circle cx={cx + 6} cy={headY} r={46} />
+          <path d={`M ${cx} ${shoulderY - 18} L ${cx} ${hipY}`} />
+          <path d={limb(cx, hipY, swing, 115, -Math.max(0, swing) * 0.8)} />
+          <path d={limb(cx, hipY, -swing, 115, -Math.max(0, -swing) * 0.8)} />
+          <path d={limb(cx, shoulderY, -swing * 0.8, 95, 0.4)} />
+          <path d={limb(cx, shoulderY, swing * 0.8, 95, 0.4)} />
+        </g>
+        <Bulb x={cx + 6} y={headY - 150 - bob * 0.3} frame={frame} light={light} drawStart={-24} />
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+/** Parallel stream lines through the brain area, as point lists. */
+const streamPt = (k: number, i: number, N: number, frame: number): [number, number] => {
+  const b = brain(SOLO);
+  const u = k / (N - 1);
+  return [b.x - b.rx + 2 * b.rx * u, b.y + (i - 1.5) * 42 + Math.sin(u * Math.PI * 2 * 1.2 - frame * 0.08 + i) * 10];
+};
+
+const Flow: React.FC<MotifProps> = ({ frame, duration, beats }) => {
+  const [bCalm = duration * 0.3, bFlow = duration * 0.45] = beats;
+  const calm = lerp(frame, [bCalm - 4, bCalm + 20], [0, 1], ease.inOut);
+  const flow = lerp(frame, [bFlow - 4, bFlow + 40], [0, 1], ease.inOut);
+  const N = 34;
+  const lines = [...TANGLES, tangle(51)];
+  return (
+    <AbsoluteFill>
+      <Svg style={{ filter: noir.bloom }}>
+        <defs>
+          <HeadClip id="fl-head" h={SOLO} />
+        </defs>
+        <HeadOutline h={SOLO} frame={frame * 2} />
+        <g clipPath="url(#fl-head)">
+          {lines.map((pts, i) => {
+            const shake = 3 * (1 - calm);
+            const merged = pts.map((p, k) => {
+              const w = streamPt(k, i, N, frame);
+              return [
+                lerp(flow, [0, 1], [p[0] + Math.sin(frame * 0.3 + k + i) * shake, w[0]]),
+                lerp(flow, [0, 1], [p[1] + Math.cos(frame * 0.27 + k * 1.3) * shake, w[1]]),
+              ] as [number, number];
+            });
+            return <path key={i} d={smooth(merged)} fill="none" stroke={noir.white} strokeWidth={1.8 + 0.6 * flow} opacity={0.55 + 0.3 * flow} {...draw(frame, 0, 18)} />;
+          })}
+        </g>
+        {/* the streams continue out of the head: thoughts flowing */}
+        {[0, 1, 2, 3].map((i) => {
+          const b = brain(SOLO);
+          const y = b.y + (i - 1.5) * 42;
+          const x0 = b.x + b.rx + 40;
+          return (
+            <path key={i} d={wave(x0, x0 + 260, y, 8, 1.5, frame * 0.08 + i, 60)} fill="none" stroke={noir.white} strokeWidth={1.8} opacity={0.4 * flow} strokeDasharray="14 12" strokeDashoffset={-frame * 3} />
+          );
+        })}
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+const AlphaTheta: React.FC<MotifProps> = ({ frame, duration, beats }) => {
+  const [bAlpha = 0, bTheta = duration * 0.25, bDom = duration * 0.7] = beats;
+  const a = lerp(frame, [bAlpha - 4, bAlpha + 18], [0, 1], ease.out);
+  const t = lerp(frame, [bTheta - 4, bTheta + 18], [0, 1], ease.out);
+  const dom = lerp(frame, [bDom - 6, bDom + 20], [0, 1], ease.inOut);
+  const yA = CY - 170;
+  const yT = CY + 120;
+  return (
+    <AbsoluteFill>
+      <Svg style={{ filter: dom > 0 ? `drop-shadow(0 0 ${6 + 12 * dom}px rgba(242,240,235,${0.35 + 0.3 * dom}))` : noir.bloom }}>
+        <path d={wave(120, 960, yA, 34 * a, 6, frame * 0.12, 260)} fill="none" stroke={noir.white} strokeWidth={2.6 + 0.6 * dom} opacity={0.9 * a} />
+        <path d={wave(120, 960, yT, 62 * t, 3, frame * 0.07, 260)} fill="none" stroke={noir.white} strokeWidth={3 + 0.8 * dom} opacity={0.95 * t} />
+        <SvgLabel text="АЛЬФА · 8–12 Гц" x={W / 2} y={yA + 90} opacity={a} />
+        <SvgLabel text="ТЕТА · 4–8 Гц" x={W / 2} y={yT + 120} opacity={t} />
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+const Anywhere: React.FC<MotifProps> = ({ frame, duration, beats }) => {
+  const [bDeep = duration * 0.4, bPlace = duration * 0.6, bTime = duration * 0.75] = beats;
+  const cx = W / 2;
+  const deep = lerp(frame, [bDeep - 6, bDeep + 30], [0, 1], ease.inOut);
+  const breathe = 1 + 0.04 * Math.sin((frame / 30) * ((Math.PI * 2) / 4));
+  const r = 190 * breathe;
+  const time = lerp(frame, [bTime, bTime + 40], [0, 1], ease.inOut);
+  return (
+    <AbsoluteFill>
+      <Svg style={{ filter: noir.bloom }}>
+        <circle cx={cx} cy={CY} r={r} fill="rgba(242,240,235,0.04)" stroke={noir.line} strokeWidth={noir.stroke} {...draw(frame, 0, 36)} transform={`rotate(-90 ${cx} ${CY})`} />
+        <path d={wave(cx - r * 0.8, cx + r * 0.8, CY, 26, 1.5, frame * 0.05, 140)} fill="none" stroke={noir.white} strokeWidth={2.6} opacity={lerp(frame, [10, 34], [0, 0.9])} />
+        {/* «гүн ойлгож»: rings ripple inward, toward the wave (going deeper) */}
+        {[0, 1, 2].map((k) => {
+          const p = ((frame - bDeep + k * 22) / 66) % 1;
+          if (frame < bDeep || p < 0) return null;
+          return <circle key={k} cx={cx} cy={CY} r={r * (1 - 0.7 * p)} fill="none" stroke={noir.white} strokeWidth={1.4} opacity={0.35 * Math.sin(Math.PI * p) * deep} />;
+        })}
+        {/* «хаана ч»: places appear all around */}
+        {Array.from({ length: 7 }, (_, i) => {
+          const ang = -Math.PI / 2 + (i * Math.PI * 2) / 7 + 0.3;
+          const rr = 330 + (i % 2) * 40;
+          const x = cx + Math.cos(ang) * rr;
+          const y = CY + Math.sin(ang) * rr;
+          const p = lerp(frame, [bPlace + i * 3, bPlace + i * 3 + 12], [0, 1], ease.out);
+          return (
+            <g key={i} opacity={p} transform={`translate(${x} ${y}) scale(${0.6 + 0.4 * p})`}>
+              <path d="M 0 18 C -14 0 -14 -6 -14 -10 C -14 -18 -8 -24 0 -24 C 8 -24 14 -18 14 -10 C 14 -6 14 0 0 18 Z" fill="none" stroke={noir.line} strokeWidth={2.4} />
+              <circle cx={0} cy={-10} r={4} fill={noir.white} />
+            </g>
+          );
+        })}
+        {/* «хүссэн үедээ»: a clock ring sweeps once around */}
+        <circle cx={cx} cy={CY} r={250} fill="none" stroke={noir.white} strokeWidth={2} strokeDasharray={`${time * 2 * Math.PI * 250} ${2 * Math.PI * 250}`} transform={`rotate(-90 ${cx} ${CY})`} opacity={0.8} />
+        {time > 0 && (
+          <line x1={cx} y1={CY} x2={cx + Math.sin(time * Math.PI * 2) * 250} y2={CY - Math.cos(time * Math.PI * 2) * 250} stroke={noir.white} strokeWidth={2} opacity={0.5 * (1 - 0.6 * time)} />
+        )}
+      </Svg>
+    </AbsoluteFill>
+  );
+};
+
+const IDEA_POINTS: Array<[number, number]> = [
+  [-90, -40], [-20, -75], [60, -50], [110, 10], [30, 30], [-60, 40], [-120, -5],
+];
+
+const Ideas: React.FC<MotifProps> = ({ frame, duration, beats }) => {
+  const [bNew = duration * 0.2, bIdeas = duration * 0.4, bEnd = duration * 0.75] = beats;
+  const b = brain(SOLO);
+  const glow = lerp(frame, [bEnd, bEnd + 30], [0, 1], ease.inOut);
+  const pts = IDEA_POINTS.map(([dx, dy]) => [b.x + dx * 1.1, b.y + dy * 1.1] as [number, number]);
+  const lit = (i: number) => lerp(frame, [bNew + i * 4 + (i > 2 ? bIdeas - bNew : 0), bNew + i * 4 + 10 + (i > 2 ? bIdeas - bNew : 0)], [0, 1], ease.out);
+  return (
+    <AbsoluteFill>
+      <Svg>
+        <defs>
+          <HeadClip id="id-head" h={SOLO} />
+          <radialGradient id="id-light">
+            <stop offset="0" stopColor="rgba(242,240,235,0.6)" />
+            <stop offset="1" stopColor="rgba(242,240,235,0)" />
+          </radialGradient>
+        </defs>
+        <g clipPath="url(#id-head)">
+          <ellipse cx={b.x} cy={b.y} rx={b.rx * 1.3} ry={b.ry * 1.4} fill="url(#id-light)" opacity={0.15 + 0.6 * glow} />
+        </g>
+        <g style={{ filter: noir.bloom }}>
+          <HeadOutline h={SOLO} frame={frame * 2} glow={glow} />
+          <g clipPath="url(#id-head)">
+            <path d={wave(b.x - b.rx, b.x + b.rx, b.y + 70, 14, 1.5, frame * 0.05, 120)} fill="none" stroke={noir.white} strokeWidth={2} opacity={0.4 * (1 - 0.5 * glow)} />
+            {/* connections between consecutive ideas */}
+            {pts.slice(1).map((p, i) => {
+              const q = pts[i]!;
+              const t = Math.min(lit(i), lit(i + 1));
+              return <line key={i} x1={q[0]} y1={q[1]} x2={q[0] + (p[0] - q[0]) * t} y2={q[1] + (p[1] - q[1]) * t} stroke={noir.white} strokeWidth={1.6} opacity={0.5} />;
+            })}
+            {pts.map((p, i) => {
+              const t = lit(i);
+              return (
+                <g key={i} opacity={t}>
+                  <circle cx={p[0]} cy={p[1]} r={16 + 10 * t} fill="rgba(242,240,235,0.12)" />
+                  <circle cx={p[0]} cy={p[1]} r={5 + 2 * Math.sin(frame * 0.2 + i)} fill={noir.white} />
+                </g>
+              );
+            })}
+          </g>
         </g>
       </Svg>
     </AbsoluteFill>

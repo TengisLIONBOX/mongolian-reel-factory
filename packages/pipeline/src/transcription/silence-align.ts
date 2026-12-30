@@ -4,11 +4,38 @@ import { syllableWeight, tokenize } from "../text/mongolian";
 export interface SpeechSegment {
   startMs: number;
   endMs: number;
+  /** Hiss (0..1) in the first / last ~60 ms: high for fricatives such as ш ж с ч. */
+  hissStart?: number;
+  hissEnd?: number;
 }
 
 interface Gap {
   startMs: number;
   endMs: number;
+  /** Hiss just before / just after the pause (see SpeechSegment). */
+  pre?: number;
+  post?: number;
+}
+
+/** Mongolian Cyrillic letters that sound as a hiss (fricatives/affricates). */
+const HISS_LETTERS = /[шжсчцзхфщ]/i;
+const bare = (w: string) => w.replace(/[^\p{L}\p{N}]/gu, "");
+/**
+ * Cost adjustment for putting a pause after `before` and before `after`:
+ * the audio either side of the pause should sound like the letters there.
+ * Only decisive measurements count (clear hiss, or clearly none).
+ */
+function hissCue(before: string, after: string, g: Gap): number {
+  let c = 0;
+  const judge = (letter: string | undefined, hiss: number | undefined) => {
+    if (!letter || hiss === undefined) return;
+    const expects = HISS_LETTERS.test(letter);
+    if (hiss > 0.35) c += expects ? -0.3 : 0.3;
+    else if (hiss < 0.15 && expects) c += 0.3;
+  };
+  judge(bare(before).slice(-1), g.pre);
+  judge(bare(after).slice(0, 1), g.post);
+  return c;
 }
 
 /**
@@ -31,7 +58,12 @@ export function alignScriptToSilences(script: string, durationMs: number, speech
   if (speech.length === 0) throw new Error("No speech detected in the voiceover.");
 
   const weights = words.map(syllableWeight);
-  const gaps: Gap[] = speech.slice(1).map((s, i) => ({ startMs: speech[i]!.endMs, endMs: s.startMs }));
+  const gaps: Gap[] = speech.slice(1).map((s, i) => ({
+    startMs: speech[i]!.endMs,
+    endMs: s.startMs,
+    pre: speech[i]!.hissEnd,
+    post: s.hissStart,
+  }));
   const speechStart = speech[0]!.startMs;
   const speechEnd = speech[speech.length - 1]!.endMs;
   const kindAfter = (w: string): BoundaryKind =>
@@ -69,7 +101,11 @@ export function alignScriptToSilences(script: string, durationMs: number, speech
     const t1 = u === unitStarts.length - 1 ? speechEnd : sentenceAnchors[u]!.startMs;
     const inner = gaps.filter((g) => g.startMs > t0 && g.endMs < t1);
     const kinds = words.slice(k0, k1 - 1).map(kindAfter);
-    const wordAnchors = alignUnits(weights.slice(k0, k1), kinds, t0, t1, inner, { requireAll: false });
+    const wordAnchors = alignUnits(weights.slice(k0, k1), kinds, t0, t1, inner, {
+      requireAll: false,
+      // Boundary b sits between words k0+b-1 and k0+b.
+      cue: (b, g) => hissCue(words[k0 + b - 1]!, words[k0 + b]!, g),
+    });
     // Chain: t0 → anchored boundaries → t1, then spread words in each piece.
     let prevK = k0;
     let prevT = t0;
@@ -111,7 +147,7 @@ export function alignUnits(
   t0: number,
   t1: number,
   gaps: Gap[],
-  opts: { requireAll: boolean },
+  opts: { requireAll: boolean; cue?: (boundary: number, gap: Gap) => number },
 ): Anchor[] {
   const n = unitWeights.length;
   if (n <= 1 || gaps.length === 0) {
@@ -127,14 +163,14 @@ export function alignUnits(
   };
   const msPerWeight = speechBetween(t0, t1) / prefix[n]!;
 
-  const boundaryPenalty: Record<BoundaryKind, number> = { sentence: 0, clause: 0.08, none: 0.35 };
+  const boundaryPenalty: Record<BoundaryKind, number> = { sentence: 0, clause: 0.08, none: 0.15 };
   const skipPenalty: Record<BoundaryKind, number> = { sentence: 0.6, clause: 0.06, none: 0 };
   /** Per second of pause at the chosen boundary: negative = reward. */
   // In the sentence pass every boundary takes a pause, so pause length only
   // breaks near-ties; whole-sentence duration fit dominates.
   const gapFit: Record<BoundaryKind, number> = opts.requireAll
     ? { sentence: -1, clause: 0, none: 0 }
-    : { sentence: -2.5, clause: -0.8, none: 1.2 };
+    : { sentence: -2.5, clause: -0.8, none: 0 };
   const skippedGapCost = opts.requireAll ? 0 : 1.5;
   const segCost = (expectedMs: number, actualMs: number) => {
     const err = (actualMs - expectedMs) / 1000;
@@ -165,6 +201,7 @@ export function alignUnits(
         const kind = kinds[b.k - 1]!;
         const gapSec = Math.min(0.6, (b.timeEnd - b.time) / 1000);
         cost += boundaryPenalty[kind] + gapFit[kind] * gapSec;
+        if (opts.cue && b.g >= 0 && b.g < G) cost += opts.cue(b.k, gaps[b.g]!);
       }
       if (cost < best[j]!) {
         best[j] = cost;

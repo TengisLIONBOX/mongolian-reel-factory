@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "title": "Санаа хаанаас ирдэг вэ",
+  "durationMs": 22700,
+  "style": "minimal-noir",
+  "format": "reel",
+  "characters": [],
+  "scenes": [
+    {
+      "id": "s01",
+      "startMs": 0,
+      "endMs": 2793,
+      "narration": "Яагаад хамгийн сайн санаа ажил дээр биш",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "static",
+        "intensity": 0
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 600
+      },
+      "motif": "desk",
+      "beatsMs": [
+        1411,
+        2518
+      ],
+      "artDirection": "IDEA: not at work. A head profile faces a monitor with restless lines on a desk. On «санаа» an idea bulb draws itself above the head and flickers weakly; on «биш» it goes out.",
+      "status": "draft"
+    },
+    {
+      "id": "s02",
+      "startMs": 2793,
+      "endMs": 4624,
+      "narration": "ихэвчлэн усанд орж байхад",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "push-in",
+        "intensity": 0.1
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 300
+      },
+      "motif": "shower",
+      "beatsMs": [
+        3548
+      ],
+      "artDirection": "IDEA: in the shower. A shower head; water lines fall over the head (on «усанд»). The bulb above begins to glow softly.",
+      "status": "draft"
+    },
+    {
+      "id": "s03",
+      "startMs": 4624,
+      "endMs": 6875,
+      "narration": "эсвэл алхаж байх үед орж ирдэг вэ?",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "static",
+        "intensity": 0
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 300
+      },
+      "motif": "walk",
+      "beatsMs": [
+        5069,
+        5991
+      ],
+      "artDirection": "IDEA: on a walk. A line figure walks along a horizon, ground dashes sliding past. On «орж ирдэг» the bulb lights fully and rays open.",
+      "status": "draft"
+    },
+    {
+      "id": "s04",
+      "startMs": 6875,
+      "endMs": 9915,
+      "narration": "Учир нь тархи тайвширч, бодлууд урсах үед",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "push-in",
+        "intensity": 0.12
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 500
+      },
+      "motif": "flow",
+      "beatsMs": [
+        8020,
+        8496
+      ],
+      "artDirection": "IDEA: the mind relaxes, thoughts flow. A tangle inside a head profile stops trembling on «тайвширч»; on «бодлууд урсах» it unravels into four parallel streams that flow out of the head.",
+      "status": "draft"
+    },
+    {
+      "id": "s05",
+      "startMs": 9915,
+      "endMs": 13268,
+      "narration": "Альфа, Тета долгион хүний тархинд давамгайлдаг.",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "static",
+        "intensity": 0
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 400
+      },
+      "motif": "alpha-theta",
+      "beatsMs": [
+        9915,
+        10616,
+        12304
+      ],
+      "artDirection": "IDEA: Alpha and Theta. On «Альфа» a quicker wave appears (label «АЛЬФА · 8–12 Гц»); on «Тета» a slower, larger wave below (label «ТЕТА · 4–8 Гц»); on «давамгайлдаг» both glow brighter.",
+      "status": "draft"
+    },
+    {
+      "id": "s06",
+      "startMs": 13268,
+      "endMs": 18786,
+      "narration": "Та энэхүү долгионыг илүү гүн ойлгож мэдсэнээр хаана ч хүссэн үедээ",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "push-in",
+        "intensity": 0.1
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 500
+      },
+      "motif": "anywhere",
+      "beatsMs": [
+        15554,
+        16850,
+        17586
+      ],
+      "artDirection": "IDEA: understand it, use it anywhere, anytime. A breathing circle holds one calm wave. On «гүн ойлгож» rings ripple inward toward it (going deeper); on «хаана ч» location pins appear all around; on «хүссэн үедээ» a clock ring sweeps once around the circle.",
+      "status": "draft"
+    },
+    {
+      "id": "s07",
+      "startMs": 18786,
+      "endMs": 22700,
+      "narration": "тархиа тайвшруулж, шинэ содон санаануудыг олох боломжтой.",
+      "layout": "motif",
+      "background": {
+        "kind": "procedural",
+        "preset": "void"
+      },
+      "camera": {
+        "move": "drift",
+        "intensity": 0.1
+      },
+      "characters": [],
+      "transitionIn": {
+        "type": "fade",
+        "durationMs": 500
+      },
+      "motif": "ideas",
+      "beatsMs": [
+        19520,
+        20312,
+        21733
+      ],
+      "artDirection": "IDEA: new ideas. A calm head profile. On «шинэ содон» the first points of light ignite inside; on «санаануудыг» more ignite and link into a constellation; on «боломжтой» the head glows.",
+      "status": "draft"
+    }
+  ]
+}

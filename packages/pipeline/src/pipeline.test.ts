@@ -112,4 +112,17 @@ describe("alignScriptToSilences", () => {
     for (const w of t.words) expect(w.startMs >= 2000 && w.endMs <= 2600 && w.startMs < w.endMs).toBe(false);
     expect(t.timing).toBe("anchored");
   });
+
+  it("uses the hiss at a pause to pick the side a fricative-final word is on", async () => {
+    const { alignScriptToSilences } = await import("./index");
+    // "… дээр биш | ихэвчлэн …": a mid-sentence pause with a clear «ш» hiss before it.
+    const script = "Сайн санаа ажил дээр биш ихэвчлэн усанд орж байхад ирдэг.";
+    const seg = (startMs: number, endMs: number, hissStart: number, hissEnd: number) => ({ startMs, endMs, hissStart, hissEnd });
+    const withHiss = alignScriptToSilences(script, 5000, [seg(0, 1900, 0.05, 0.75), seg(2100, 5000, 0.03, 0.05)]);
+    const bish = withHiss.words.find((w) => w.text === "биш")!;
+    expect(bish.endMs).toBe(1900);
+    // Same pause, but the audio before it is a vowel: «биш» must not end there.
+    const noHiss = alignScriptToSilences(script, 5000, [seg(0, 1900, 0.05, 0.03), seg(2100, 5000, 0.03, 0.05)]);
+    expect(noHiss.words.find((w) => w.text === "биш")!.endMs).not.toBe(1900);
+  });
 });

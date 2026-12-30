@@ -1,0 +1,303 @@
+{
+  "language": "mn",
+  "source": "script+silence",
+  "timing": "anchored",
+  "text": "Яагаад хамгийн сайн санаа ажил дээр биш ихэвчлэн усанд орж байхад эсвэл алхаж байх үед орж ирдэг вэ? Учир нь тархи тайвширч, бодлууд урсах үед Альфа, Тета долгион хүний тархинд давамгайлдаг. Та энэхүү долгионыг илүү гүн ойлгож мэдсэнээр хаана ч хүссэн үедээ тархиа тайвшруулж, шинэ содон санаануудыг олох боломжтой.",
+  "words": [
+    {
+      "text": "Яагаад",
+      "startMs": 212,
+      "endMs": 858,
+      "confidence": null
+    },
+    {
+      "text": "хамгийн",
+      "startMs": 858,
+      "endMs": 1227,
+      "confidence": null
+    },
+    {
+      "text": "сайн",
+      "startMs": 1227,
+      "endMs": 1411,
+      "confidence": null
+    },
+    {
+      "text": "санаа",
+      "startMs": 1411,
+      "endMs": 1873,
+      "confidence": null
+    },
+    {
+      "text": "ажил",
+      "startMs": 1873,
+      "endMs": 2242,
+      "confidence": null
+    },
+    {
+      "text": "дээр",
+      "startMs": 2242,
+      "endMs": 2518,
+      "confidence": null
+    },
+    {
+      "text": "биш",
+      "startMs": 2518,
+      "endMs": 2703,
+      "confidence": null
+    },
+    {
+      "text": "ихэвчлэн",
+      "startMs": 2882,
+      "endMs": 3548,
+      "confidence": null
+    },
+    {
+      "text": "усанд",
+      "startMs": 3548,
+      "endMs": 3993,
+      "confidence": null
+    },
+    {
+      "text": "орж",
+      "startMs": 3993,
+      "endMs": 4215,
+      "confidence": null
+    },
+    {
+      "text": "байхад",
+      "startMs": 4215,
+      "endMs": 4548,
+      "confidence": null
+    },
+    {
+      "text": "эсвэл",
+      "startMs": 4700,
+      "endMs": 5069,
+      "confidence": null
+    },
+    {
+      "text": "алхаж",
+      "startMs": 5069,
+      "endMs": 5437,
+      "confidence": null
+    },
+    {
+      "text": "байх",
+      "startMs": 5437,
+      "endMs": 5622,
+      "confidence": null
+    },
+    {
+      "text": "үед",
+      "startMs": 5622,
+      "endMs": 5991,
+      "confidence": null
+    },
+    {
+      "text": "орж",
+      "startMs": 5991,
+      "endMs": 6175,
+      "confidence": null
+    },
+    {
+      "text": "ирдэг",
+      "startMs": 6175,
+      "endMs": 6544,
+      "confidence": null
+    },
+    {
+      "text": "вэ?",
+      "startMs": 6544,
+      "endMs": 6728,
+      "confidence": null
+    },
+    {
+      "text": "Учир",
+      "startMs": 7022,
+      "endMs": 7421,
+      "confidence": null
+    },
+    {
+      "text": "нь",
+      "startMs": 7421,
+      "endMs": 7621,
+      "confidence": null
+    },
+    {
+      "text": "тархи",
+      "startMs": 7621,
+      "endMs": 8020,
+      "confidence": null
+    },
+    {
+      "text": "тайвширч,",
+      "startMs": 8020,
+      "endMs": 8320,
+      "confidence": null
+    },
+    {
+      "text": "бодлууд",
+      "startMs": 8496,
+      "endMs": 9042,
+      "confidence": null
+    },
+    {
+      "text": "урсах",
+      "startMs": 9042,
+      "endMs": 9479,
+      "confidence": null
+    },
+    {
+      "text": "үед",
+      "startMs": 9479,
+      "endMs": 9915,
+      "confidence": null
+    },
+    {
+      "text": "Альфа,",
+      "startMs": 9915,
+      "endMs": 10481,
+      "confidence": null
+    },
+    {
+      "text": "Тета",
+      "startMs": 10616,
+      "endMs": 10984,
+      "confidence": null
+    },
+    {
+      "text": "долгион",
+      "startMs": 10984,
+      "endMs": 11445,
+      "confidence": null
+    },
+    {
+      "text": "хүний",
+      "startMs": 11445,
+      "endMs": 11936,
+      "confidence": null
+    },
+    {
+      "text": "тархинд",
+      "startMs": 11936,
+      "endMs": 12304,
+      "confidence": null
+    },
+    {
+      "text": "давамгайлдаг.",
+      "startMs": 12304,
+      "endMs": 13108,
+      "confidence": null
+    },
+    {
+      "text": "Та",
+      "startMs": 13428,
+      "endMs": 13588,
+      "confidence": null
+    },
+    {
+      "text": "энэхүү",
+      "startMs": 13588,
+      "endMs": 14150,
+      "confidence": null
+    },
+    {
+      "text": "долгионыг",
+      "startMs": 14150,
+      "endMs": 14711,
+      "confidence": null
+    },
+    {
+      "text": "илүү",
+      "startMs": 14963,
+      "endMs": 15554,
+      "confidence": null
+    },
+    {
+      "text": "гүн",
+      "startMs": 15554,
+      "endMs": 15733,
+      "confidence": null
+    },
+    {
+      "text": "ойлгож",
+      "startMs": 15733,
+      "endMs": 16002,
+      "confidence": null
+    },
+    {
+      "text": "мэдсэнээр",
+      "startMs": 16002,
+      "endMs": 16629,
+      "confidence": null
+    },
+    {
+      "text": "хаана",
+      "startMs": 16850,
+      "endMs": 17234,
+      "confidence": null
+    },
+    {
+      "text": "ч",
+      "startMs": 17234,
+      "endMs": 17387,
+      "confidence": null
+    },
+    {
+      "text": "хүссэн",
+      "startMs": 17586,
+      "endMs": 17937,
+      "confidence": null
+    },
+    {
+      "text": "үедээ",
+      "startMs": 18065,
+      "endMs": 18786,
+      "confidence": null
+    },
+    {
+      "text": "тархиа",
+      "startMs": 18786,
+      "endMs": 19193,
+      "confidence": null
+    },
+    {
+      "text": "тайвшруулж,",
+      "startMs": 19194,
+      "endMs": 19520,
+      "confidence": null
+    },
+    {
+      "text": "шинэ",
+      "startMs": 19520,
+      "endMs": 19846,
+      "confidence": null
+    },
+    {
+      "text": "содон",
+      "startMs": 19846,
+      "endMs": 20172,
+      "confidence": null
+    },
+    {
+      "text": "санаануудыг",
+      "startMs": 20312,
+      "endMs": 20981,
+      "confidence": null
+    },
+    {
+      "text": "олох",
+      "startMs": 21156,
+      "endMs": 21603,
+      "confidence": null
+    },
+    {
+      "text": "боломжтой.",
+      "startMs": 21733,
+      "endMs": 22085,
+      "confidence": null
+    }
+  ],
+  "durationMs": 22700
+}

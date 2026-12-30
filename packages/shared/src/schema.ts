@@ -218,6 +218,20 @@ export const MotifSchema = z.enum([
   "overload",
   /** The tangle unravels into one smooth wave; light grows inside the head. */
   "healing",
+  /** A figure at a desk; the idea bulb above stays dark. */
+  "desk",
+  /** Shower: water lines fall over a head; the bulb begins to glow. */
+  "shower",
+  /** A figure walking on a horizon; the bulb lights up with rays. */
+  "walk",
+  /** Head profile: a tangle calms, then thoughts flow through as parallel streams. */
+  "flow",
+  /** Two waves, Alpha then Theta, each with a label; both glow together. */
+  "alpha-theta",
+  /** A breathing circle with a calm wave; places appear around it, then a clock ring sweeps. */
+  "anywhere",
+  /** Head profile; points of light ignite inside and link into a constellation. */
+  "ideas",
 ]);
 export type Motif = z.infer<typeof MotifSchema>;
 
